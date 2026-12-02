@@ -1,8 +1,8 @@
 McKernel M14/M15 progress and agent status
 
-Generated UTC: 2026-12-02T03:09:46.240384Z
-Generated America/Boise: 2026-12-01T20:09:46.240384-07:00
-Treat this snapshot as stale after UTC: 2026-12-02T03:24:46.240384Z; America/Boise: 2026-12-01T20:24:46.240384-07:00 (15 minutes after generation; check for a newer report).
+Generated UTC: 2026-12-02T03:19:52.967981Z
+Generated America/Boise: 2026-12-01T20:19:52.967981-07:00
+Treat this snapshot as stale after UTC: 2026-12-02T03:34:52.967981Z; America/Boise: 2026-12-01T20:34:52.967981-07:00 (15 minutes after generation; check for a newer report).
 Ledger updated UTC: 2026-11-15T06:45:56.003819Z
 Source commit: 110c9237fe4a7361eea86210823bec843a31f08d
 Canonical ledger: docs/verification/m14-m15-closure-progress.json; human plan: CAMPAIGN.md.
@@ -34,59 +34,59 @@ Uncounted rows remain visible and do not add checklist credit. A 100% task is ve
 
 WORKSTATION AND AGENTS
 
-Snapshot attribution: STALE OR UNVERIFIED: saved agent status does not establish live agents.
-Worker exact birth verified: False; watcher exact birth verified: False; guardian exact birth verified: False
-Controller phase: owner_retained; goal: blocked
+Snapshot attribution: CURRENT: exact worker/watcher births verified and heartbeat <=120 seconds old.
+Worker exact birth verified: True; watcher exact birth verified: True; guardian exact birth verified: False
+Controller phase: running; goal: active
 Independent observer: POLLING; poll error: UNKNOWN; publication error: UNKNOWN
-State heartbeat UTC: 2026-11-16T18:45:02.663422Z; state updated UTC: 2026-11-16T18:45:08.755908Z
-State heartbeat age seconds: 1326283.6
+State heartbeat UTC: 2026-12-02T03:19:46.710025Z; state updated UTC: 2026-12-02T03:19:46.783952Z
+State heartbeat age seconds: 6.3
 Guardian phase: HELD; reason: user_requested
-Watcher event: heartbeat; observation UTC: 2026-11-16T18:45:01.247760Z
-Mailbox last attempt UTC: 2026-12-02T03:09:42.287571Z; last successful poll UTC: 2026-12-02T03:09:42.287571Z
-Mailbox next GET UTC: 2026-12-02T03:19:42.287571Z; error: UNKNOWN
-Saved roster records: 12; saved active-turn records: 0.
-Fresh controller snapshot active-turn count: UNKNOWN
+Watcher event: heartbeat; observation UTC: 2026-12-02T03:19:48.986010Z
+Mailbox last attempt UTC: 2026-12-02T03:19:49.379417Z; last successful poll UTC: 2026-12-02T03:19:49.379417Z
+Mailbox next GET UTC: 2026-12-02T03:29:49.379417Z; error: UNKNOWN
+Saved roster records: 12; saved active-turn records: 12.
+Fresh controller snapshot active-turn count: 12
 Per-agent models, efforts and assignments are unavailable unless explicitly recorded; no defaults are inferred.
-AGENT 01a18bc3-e072-7810-9426-75101b0856c0 | SAVED / NOT VERIFIED LIVE | label=dispatcher | saved status=failed | turn=01a1e261-d21d-7703-9349-f14904972bdb
-  Recorded agent metadata: controller role=Root (recorded primary thread) | last event UTC=2026-11-16T07:12:36.275432Z | quiet_seconds=41552.5 | child=True
-AGENT 01a18bc4-4654-7ba0-bf0f-876327f511b6 | SAVED / NOT VERIFIED LIVE | label=/root/m14_generic | saved status=completed | turn=01a1e2c9-cf58-77f1-aa63-ee38e0eb79c2
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-16T05:20:36.534516Z | quiet_seconds=48272.2 | retired=True | child=True
-AGENT 01a18bc4-584a-7582-b05e-4dfa1ad5e7af | SAVED / NOT VERIFIED LIVE | label=/root/m14_arch | saved status=completed | turn=01a1e194-f84c-7cc1-911a-db80840fbfee
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-15T23:40:24.798044Z | quiet_seconds=68684.0 | retired=True | child=True
-AGENT 01a18bc5-06a1-79a2-b604-4f6b169a1eaf | SAVED / NOT VERIFIED LIVE | label=/root/debug_contract | saved status=completed | turn=01a1de06-b735-7061-ae21-a4f351944d25
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-15T07:10:41.078753Z | quiet_seconds=128067.7 | retired=True | child=True
-AGENT 01a18e0c-2e25-7160-a46b-2c9fcf9ac689 | SAVED / NOT VERIFIED LIVE | label=/root/cred_source | saved status=completed | turn=01a1e2d9-0cde-78e3-beb6-16414ac9348d
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-16T05:51:08.495576Z | quiet_seconds=46440.3 | retired=True | child=True
-AGENT 01a18e0c-9f25-77b0-ae26-9a5d649e365b | SAVED / NOT VERIFIED LIVE | label=/root/dispatch_source | saved status=completed | turn=01a1e32e-a0fe-75b3-9125-b1ad3b945e54
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-16T07:12:36.268380Z | quiet_seconds=41552.5 | retired=True | child=True
-AGENT 01a1aefa-8217-7003-b4a3-24d19c899ac3 | SAVED / NOT VERIFIED LIVE | label=/root/m15_cli_high | saved status=completed | turn=01a1e1cc-e735-7450-a225-d4c117a0391a
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-16T00:47:54.982048Z | quiet_seconds=64633.8 | retired=True | child=True
-AGENT 01a1cf2b-cab9-7200-8de8-324c75e8680a | SAVED / NOT VERIFIED LIVE | label=/root/native_current_binding | saved status=idle | turn=UNKNOWN
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-15T23:52:08.545707Z | quiet_seconds=67980.2 | child=True
-AGENT 01a1cf2c-00f7-7611-8640-8aeafa54aca0 | SAVED / NOT VERIFIED LIVE | label=/root/native_binding_review | saved status=completed | turn=01a1e2f9-890b-7a33-ad1b-869fb6bd07a0
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-16T06:21:46.956211Z | quiet_seconds=44601.8 | retired=True | child=True
-AGENT 01a1cf2c-39bb-72a1-941f-120a13b9ba83 | SAVED / NOT VERIFIED LIVE | label=/root/time_functional_source | saved status=completed | turn=01a1e306-ecc7-7450-b08b-821f71472fa0
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-16T06:33:51.330955Z | quiet_seconds=43877.4 | retired=True | child=True
-AGENT 01a1cf2c-659b-7fe3-9218-6c102ce081b1 | SAVED / NOT VERIFIED LIVE | label=/root/functional_delta_review | saved status=completed | turn=01a1e322-fa9c-7201-a86d-648c16e8a5e8
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-16T07:05:04.732262Z | quiet_seconds=42004.0 | retired=True | child=True
-AGENT 01a1cf2f-f807-7593-a7b4-01a155fac793 | SAVED / NOT VERIFIED LIVE | label=/root/proc_vm_index_fix | saved status=completed | turn=01a1e2f0-3f24-7071-b19a-bca375d0a096
-  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-11-16T06:02:00.030306Z | quiet_seconds=45788.7 | retired=True | child=True
-Last stop diagnostic attribution: matches saved worker invocation
+AGENT 01a18bc3-e072-7810-9426-75101b0856c0 | ACTIVE TURN OBSERVED | label=dispatcher | saved status=inProgress | turn=01a234bd-974c-7111-9ba2-beeae36378ba
+  Recorded agent metadata: controller role=Root (recorded primary thread) | last event UTC=2026-12-02T03:19:41.662782Z | quiet_seconds=5.1 | child=True
+AGENT 01a234bf-0a0a-7b12-bdd1-4862db896c7d | ACTIVE TURN OBSERVED | label=/root/m14_dispatch_process | saved status=inProgress | turn=01a234bf-0a12-7173-864e-564f6454225c
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:45.356177Z | quiet_seconds=1.4 | child=True
+AGENT 01a234bf-2c21-7bb0-b6ad-ae029a7f6801 | ACTIVE TURN OBSERVED | label=/root/m14_memory_lifetime | saved status=inProgress | turn=01a234bf-2c35-7f62-ac89-5141e155d103
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:44.358827Z | quiet_seconds=2.4 | child=True
+AGENT 01a234bf-54c4-7812-94e6-ee9b422ff307 | ACTIVE TURN OBSERVED | label=/root/m14_signal_wait | saved status=inProgress | turn=01a234bf-54cb-75f3-b1e0-9849ea51de2f
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:43.145435Z | quiet_seconds=3.6 | child=True
+AGENT 01a234bf-787a-7ab0-a17b-2871b1e1d521 | ACTIVE TURN OBSERVED | label=/root/m14_credentials_resources | saved status=inProgress | turn=01a234bf-7887-7252-b0f2-764688b4ca49
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:38.022016Z | quiet_seconds=8.8 | child=True
+AGENT 01a234bf-ff6f-7691-8888-f31105c5b777 | ACTIVE TURN OBSERVED | label=/root/m14_x86_process | saved status=inProgress | turn=01a234bf-ff7a-7850-ae26-31059551cb25
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:04.130791Z | quiet_seconds=42.7 | child=True
+AGENT 01a234c0-3190-7443-b9bb-5a5e07f61bfc | ACTIVE TURN OBSERVED | label=/root/m14_time_memory | saved status=inProgress | turn=01a234c0-31a4-7133-b6cd-fc20650dd3f6
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:39.923259Z | quiet_seconds=6.9 | child=True
+AGENT 01a234c0-5d27-7cb3-9e41-71c7278f4121 | ACTIVE TURN OBSERVED | label=/root/m15_executor_case | saved status=inProgress | turn=01a234c0-5d34-7b02-9454-757b803fa75b
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:18.576646Z | quiet_seconds=28.2 | child=True
+AGENT 01a234c0-8d58-7fe0-8893-e8925cfc0f85 | ACTIVE TURN OBSERVED | label=/root/m15_diagnostic_cases | saved status=inProgress | turn=01a234c0-8d64-7f61-b935-e418875ea21e
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:46.754590Z | quiet_seconds=0.0 | child=True
+AGENT 01a234c0-b517-7ad0-bc54-339d8febf524 | ACTIVE TURN OBSERVED | label=/root/m15_library_cases | saved status=inProgress | turn=01a234c0-b51f-7711-93d1-1e75d3e387b6
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:35.899463Z | quiet_seconds=10.9 | child=True
+AGENT 01a234c0-d634-7751-b924-4b4cf3641dd9 | ACTIVE TURN OBSERVED | label=/root/m15_cli_cases | saved status=inProgress | turn=01a234c0-d642-71a3-9456-b4d94aaf1055
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:40.563434Z | quiet_seconds=6.2 | child=True
+AGENT 01a234c1-056c-7213-9378-feced2966779 | ACTIVE TURN OBSERVED | label=/root/m15_monitor_case | saved status=inProgress | turn=01a234c1-057e-7570-9db1-8b4e1f42f464
+  Recorded agent metadata: controller role=child (recorded) | last event UTC=2026-12-02T03:19:45.630803Z | quiet_seconds=1.2 | child=True
+Last stop diagnostic attribution: retained/unattributed; not asserted as the current blocker
 Recorded stop: technical_failure | turn_failed
 Recorded error: other | {"detail":"Bad Request"}
 Recorded next action: Diagnose and fix the current launcher, transport or source failure; verify operation delivery and preserved controls before a bounded normal retry.
-Instruction receipts: WAITING=0; ACCEPTED=6; NOT_QUEUED=86; HISTORICAL_ACCEPTED=63. Acceptance is not completed work.
+Instruction receipts: WAITING=0; ACCEPTED=0; NOT_QUEUED=86; HISTORICAL_ACCEPTED=69. Acceptance is not completed work.
 Recent instruction receipt metadata: 100 shown of 155 total.
-Instruction message #6875834438 | ACCEPTED | received UTC=2026-11-15T06:09:21.156131Z | source=https://github.com/phoenix-hacking/mckernel/pull/3#issuecomment-6875834438
-Instruction message #6884807290 | ACCEPTED | received UTC=2026-11-15T06:09:21.156131Z | source=https://github.com/phoenix-hacking/mckernel/pull/3#issuecomment-6884807290
-Instruction message #6885581060 | ACCEPTED | received UTC=2026-11-15T06:09:21.156131Z | source=https://github.com/phoenix-hacking/mckernel/pull/3#issuecomment-6885581060
-Instruction message #6885630477 | ACCEPTED | received UTC=2026-11-15T06:09:21.156131Z | source=https://github.com/phoenix-hacking/mckernel/pull/3#issuecomment-6885630477
-Instruction message #6885779809 | ACCEPTED | received UTC=2026-11-15T06:09:21.156131Z | source=https://github.com/phoenix-hacking/mckernel/pull/3#issuecomment-6885779809
-Last controller instruction: source-fcd0c055423779d9484244df63603299f49d51c84489f6fac012c03e02bef35f | accepted_by_server | accepted timestamp=2026-11-16T05:35:05.746139Z
+Instruction message #6875834438 | HISTORICAL_ACCEPTED | received UTC=2026-11-15T06:09:21.156131Z | source=https://github.com/phoenix-hacking/mckernel/pull/3#issuecomment-6875834438
+Instruction message #6884807290 | HISTORICAL_ACCEPTED | received UTC=2026-11-15T06:09:21.156131Z | source=https://github.com/phoenix-hacking/mckernel/pull/3#issuecomment-6884807290
+Instruction message #6885581060 | HISTORICAL_ACCEPTED | received UTC=2026-11-15T06:09:21.156131Z | source=https://github.com/phoenix-hacking/mckernel/pull/3#issuecomment-6885581060
+Instruction message #6885630477 | HISTORICAL_ACCEPTED | received UTC=2026-11-15T06:09:21.156131Z | source=https://github.com/phoenix-hacking/mckernel/pull/3#issuecomment-6885630477
+Instruction message #6885779809 | HISTORICAL_ACCEPTED | received UTC=2026-11-15T06:09:21.156131Z | source=https://github.com/phoenix-hacking/mckernel/pull/3#issuecomment-6885779809
+Last controller instruction: source-1f4ea7b93a22a3ab6ff2752cdc4f7ea661834d64a0c4c9116a71952210f41046 | accepted_by_server | accepted timestamp=2026-12-02T03:13:26.993608Z
 
 ATTRIBUTED NOTES
 Status source: SAVED_CONTROLLER_WORKTREE. Checkout binding does not establish a live controller or source execution authority.
-Last verified publication before this rendering: 2026-12-02T02:59:36.203194Z
+Last verified publication before this rendering: 2026-12-02T03:09:46.325754Z
 The progress ledger comes from the saved engine checkout when known; the observer's isolated checkout does not replace active Root evidence.
 The progress ledger is a working-tree snapshot; checkout HEAD does not assert it is committed or that a milestone is accepted.
 
