@@ -1,0 +1,377 @@
+name: McKernel authorized history cleanup
+on:
+  push:
+    branches: [maintenance/clean-history-20261214]
+  workflow_dispatch:
+  schedule:
+    - cron: '37 * * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: mckernel-clean-history-20261214
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: >-
+      github.repository == 'phoenix-hacking/mckernel' &&
+      github.repository_id == '1048755630' &&
+      github.repository_owner_id == '175406809' &&
+      ((github.event_name == 'push' &&
+        github.ref == 'refs/heads/maintenance/clean-history-20261214' &&
+        github.actor == 'phoenix-hacking') ||
+       (github.event_name == 'schedule' && github.ref == 'refs/heads/development') ||
+       (github.event_name == 'workflow_dispatch' && github.actor == 'phoenix-hacking'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Reset authorized history and purge bounded batch
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          retries: 0
+          debug: false
+          script: |
+            'use strict';
+            
+            // User-authorized repository maintenance; no checkout or project code execution.
+            const OWNER = 'phoenix-hacking';
+            const REPO = 'mckernel';
+            const REPO_ID = 1048755630;
+            const OWNER_ID = 175406809;
+            const NODE_ID = 'R_kgDOPoK9rg';
+            const CLEAN = '5687377494cf27098ad6d9e12d599fb1331cf6a2';
+            const PURE_TREE = '950fd261e12ab66bc97a0a898467f20270ab77ea';
+            const SELF = '.github/workflows/mckernel-clean-history-20261214.yml';
+            const LEGACY = 'mckernel-mailbox-notify.yml';
+            const BOOT = 'refs/heads/maintenance/clean-history-20261214';
+            const ALIASES = ['refs/heads/development', 'refs/heads/codex/local-native-staging-repair'];
+            const MAILBOX = 'refs/heads/codex/mckernel-control-mailbox';
+            const ZERO = '0'.repeat(40);
+            const PREFIX = 'McKernel temporary clean-history baseline [skip ci]\n\n';
+            const API = `/repos/${OWNER}/${REPO}`;
+            const SHA = /^[0-9a-f]{40}$/;
+            const INITIAL_REFS = {
+              "refs/heads/codex/alias-census-inode-phase-20261017": "543bfedbab9b460218e98eba2da160ba32f2e423",
+              "refs/heads/codex/c4-c-object-20261114": "92ac2ac530ee8e510afa2224540499bde5f63a64",
+              "refs/heads/codex/c4-image-link-20261114": "c9a772cbb4dcb7a7df0d0af10332daab4a7e0a46",
+              "refs/heads/codex/c4-whole-crate-20261114": "23c687ea98720bb97ba251de610e073e966b5faa",
+              "refs/heads/codex/capacity11-affected16-ci-20261114": "99f8396106fcc79f9b38f0f36887220d1c68d657",
+              "refs/heads/codex/continuous-harness-ci-20261114": "1d02d744a312d81b0d985d40fd957825cf5b59d1",
+              "refs/heads/codex/exec-complete-ci-20261114": "5abd724c75738449eb61f0fdbe65351ca6efad6a",
+              "refs/heads/codex/fork-adoption-wip-20261017": "61030a28c0a2f7cd00b153a64e2c834110fae338",
+              "refs/heads/codex/harness-reliability-20261114-remaining-milestones": "17a82b9b5e7f6688239442c6ec2540def069de1e",
+              "refs/heads/codex/ihk-affected16-qualification-20261114": "c7a6dfac029ea332b6fcea4a6b7b5664f1e82b17",
+              "refs/heads/codex/lifecycle-ci-20261114": "5dfc66a8e6535846c9eb4bcb594931679a59402e",
+              "refs/heads/codex/local-native-staging-repair": "5687377494cf27098ad6d9e12d599fb1331cf6a2",
+              "refs/heads/codex/m14-m15-closure-strategy-20261113": "49393dace6ae4039fc457d00f7df5f1a4b0d6e45",
+              "refs/heads/codex/m14-m15-completion-budget-20261113": "f190afcae0a0c794cd02079dcd581f52f5f2f4c5",
+              "refs/heads/codex/m14-m15-fast-foundation-20261113": "9876b029a60423cff1d0001e0222eeabff8f0637",
+              "refs/heads/codex/m14-stable-baseline-docs-20261110": "91fcfaa403b180c3c066c5fd57d15bac70139d71",
+              "refs/heads/codex/m15-f02-descriptor-cleanup-ci-20261114": "61b65bbf8fa8d1a0faf29fd38ef6a53eaaf9ad97",
+              "refs/heads/codex/m15-focused-checks-20261030": "146dcd18766404a75a762dab4a8dc4b234c42903",
+              "refs/heads/codex/mailbox-256k-review-20261112": "ecc3ee649719f19c3a65d3fdbe0618689329a004",
+              "refs/heads/codex/mailbox-text-unlimited-20261113": "c0e67257a16c6297ace85a7bc463869e90e6cf31",
+              "refs/heads/codex/mckernel-control-mailbox": "5687377494cf27098ad6d9e12d599fb1331cf6a2",
+              "refs/heads/codex/native-os-24-evidence-review": "c9f99b3fe4eb7529987797e18f6adc093a9e498e",
+              "refs/heads/codex/native-recovery-guide-20261112-1620": "fc738a4f6e50a2540602a97087827d1836cf2ba5",
+              "refs/heads/codex/ownership-preflight-ci-20261114": "be366ac2ff4c9e896df3b2248fcc3faf34405818",
+              "refs/heads/codex/pr11-affected-qualification-20261114": "95f79bf51cf975f9a6fbc5c7233eada51f97e2de",
+              "refs/heads/codex/rocky-77-runtime-evidence-review": "57d7311eec48be4fc926fb1b689459c1ddf1a276",
+              "refs/heads/codex/rocky-rust-validation": "24a151fef5b9fcf303fdbb8cf9762340cd4100fd",
+              "refs/heads/codex/rust-mckernel-standalone-verification": "7a779815cba07bacfeed5788acca31629e50a39a",
+              "refs/heads/codex/rust-port-docs-validation": "a1d458e127f4d4af9452984acca6a019196e7689",
+              "refs/heads/codex/source-registry-ci-20261114": "6b9e3c528312313738a70e30b473ae2952073390",
+              "refs/heads/codex/stabilize-host-baseline-20261112": "bd35ed0cf18af348c2b828fa46f6406bf0e74f84",
+              "refs/heads/codex/stable-image-reuse-20261112-1956": "40d359aff7c0fd04260702b8a1ee699dd64f6425",
+              "refs/heads/codex/util-thread-complete-ci-20261114": "f7283f28e2787aa7f467a654d6757f0241ebc039",
+              "refs/heads/codex/vendor-ihk-20261114": "fdbc9249efb3b8b12de29b6b615c53bf292e7c83",
+              "refs/heads/development": "5687377494cf27098ad6d9e12d599fb1331cf6a2",
+              "refs/heads/os-phone-control": "950155f19ff15a791294958c11db655ebde59299",
+              "refs/heads/scratch22-authority2-source-errorpath-20261017": "d37d2216a60c6db10442ba8bc238d64fbd59c5ea",
+              "refs/heads/scratch22-authority3-source-digestcompanion-20261017": "942c927b1ec93cc31284ff498455909d9bb2d0fc",
+              "refs/heads/work/clean-analysis-20261214": "5687377494cf27098ad6d9e12d599fb1331cf6a2",
+              "refs/heads/work/m14-m15-functional-fixes-20261214": "d24763ef2fbe4d831e8a9b39c302127e8a70e7c5"
+            };
+            
+            class Pause extends Error {}
+            class Guard extends Error {}
+            function check(value, message) { if (!value) throw new Guard(message); }
+            function sameKeys(a, b) { return JSON.stringify(Object.keys(a).sort()) === JSON.stringify(Object.keys(b).sort()); }
+            
+            function initialUpdates(refs, bootstrapSha, newSha, mailboxSha) {
+              const expected = {...INITIAL_REFS, [BOOT]: bootstrapSha};
+              for (const ref of ALIASES) if (refs[ref] === bootstrapSha) expected[ref] = bootstrapSha;
+              if (mailboxSha) expected[MAILBOX] = mailboxSha;
+              check(sameKeys(refs, expected), 'Branch/tag inventory changed; no refs updated');
+              for (const [ref, sha] of Object.entries(expected)) {
+                check(refs[ref] === sha, `Concurrent ref change: ${ref}`);
+              }
+              return Object.entries(refs).map(([name, beforeOid]) => ({
+                name, beforeOid, afterOid: ALIASES.includes(name) ? newSha : ZERO, force: true
+              }));
+            }
+            
+            function baselineUpdates(refs, baseline, finalSha) {
+              const expected = Object.fromEntries(ALIASES.map(ref => [ref, baseline]));
+              check(sameKeys(refs, expected), 'New branch/tag exists; pause cleanup for source review');
+              for (const ref of ALIASES) check(refs[ref] === baseline, `Source head changed: ${ref}`);
+              return ALIASES.map(name => ({name, beforeOid: baseline, afterOid: finalSha, force: true}));
+            }
+            
+            function eligibleRun(run, state, currentId, legacyId, ownId, baseline) {
+              if (Number(run.id) === Number(currentId)) return false;
+              check(Number.isSafeInteger(run.id) && typeof run.created_at === 'string', 'Malformed run identity');
+              const created = Date.parse(run.created_at);
+              check(Number.isFinite(created), 'Malformed run timestamp');
+              if (created <= Date.parse(state.cutoff)) return true;
+              const knownHeads = new Set([...Object.values(INITIAL_REFS), state.bootstrap_sha, baseline]);
+              return knownHeads.has(run.head_sha) && (
+                (Number(run.workflow_id) === legacyId && run.event === 'workflow_dispatch') ||
+                (Number(run.workflow_id) === ownId && ['push', 'schedule', 'workflow_dispatch'].includes(run.event))
+              );
+            }
+            
+            function makeClient(github, now = () => Date.now(), sleep = ms => new Promise(resolve => setTimeout(resolve, ms))) {
+              let calls = 0, remaining = Infinity;
+              const deadline = now() + 20 * 60 * 1000;
+              async function request(method, path, data = {}, allowed = []) {
+                check(path === '/graphql' || path === API || path.startsWith(API + '/'), 'Unexpected API destination');
+                if (calls >= 850 || remaining <= 65 || now() >= deadline) throw new Pause('Bounded budget reached; resume hourly');
+                calls++;
+                let response;
+                try {
+                  response = await github.request(`${method} ${path}`, {
+                    ...data, headers: {'X-GitHub-Api-Version': '2022-11-28'}, request: {timeout: 15000}
+                  });
+                } catch (error) {
+                  const headers = error.response?.headers || {};
+                  if (headers['x-ratelimit-remaining'] !== undefined) remaining = Math.min(remaining, Number(headers['x-ratelimit-remaining']));
+                  if (error.status === 429 || (error.status === 403 && (
+                      remaining === 0 || headers['retry-after'] || /secondary rate|rate limit/i.test(error.message || '')))) {
+                    throw new Pause('GitHub rate limit reached; resume hourly without rotating credentials');
+                  }
+                  if (!allowed.includes(error.status)) throw new Error(`${method} ${path}: HTTP ${error.status || 'network failure'}`);
+                  response = {status: error.status, data: null, headers};
+                }
+                if (response.headers?.['x-ratelimit-remaining'] !== undefined) remaining = Math.min(remaining, Number(response.headers['x-ratelimit-remaining']));
+                if (method !== 'GET') await sleep(900);
+                return response;
+              }
+              function reserve(requiredCalls, requiredTimeMs) {
+                if (calls + requiredCalls > 850 || remaining < 65 + requiredCalls ||
+                    deadline - now() < requiredTimeMs) {
+                  throw new Pause('Insufficient finalization reserve; resume hourly before changing refs');
+                }
+              }
+              return {request, reserve, stats: () => ({calls, remaining})};
+            }
+            
+            async function resetHistory(github, context, core) {
+              const client = makeClient(github);
+              const req = client.request;
+              let baseline = null, state = null, identityVerified = false, ownId = null;
+              let deletedRuns = 0, cancelledRuns = 0, deletedArtifacts = 0, deletedCaches = 0;
+              const currentId = Number(context.runId);
+              const output = fields => core.info(JSON.stringify({
+                ...fields, deleted_runs: deletedRuns, requested_cancellations: cancelledRuns,
+                deleted_artifacts: deletedArtifacts, deleted_caches: deletedCaches, ...client.stats()
+              }));
+              const refs = async () => {
+                const result = {};
+                for (const kind of ['heads/', 'tags/']) {
+                  const data = (await req('GET', API + '/git/matching-refs/' + kind)).data;
+                  check(Array.isArray(data), 'Malformed ref inventory');
+                  for (const item of data) {
+                    check(typeof item.ref === 'string' && SHA.test(item.object?.sha), 'Malformed ref');
+                    check(!result[item.ref], 'Duplicate ref');
+                    result[item.ref] = item.object.sha;
+                  }
+                }
+                return result;
+              };
+              const commit = async sha => (await req('GET', API + '/git/commits/' + sha)).data;
+              const atomic = async updates => {
+                const result = (await req('POST', '/graphql', {
+                  query: 'mutation($input: UpdateRefsInput!) { updateRefs(input: $input) { clientMutationId } }',
+                  variables: {input: {repositoryId: NODE_ID, refUpdates: updates, clientMutationId: 'mckernel-authorized-reset-20261214'}}
+                })).data;
+                check(!result.errors && result.data?.updateRefs, 'Atomic ref update rejected; no bypass or non-atomic fallback');
+              };
+              const createRoot = async (tree, message) => {
+                const result = (await req('POST', API + '/git/commits', {tree, message, parents: []})).data;
+                check(SHA.test(result.sha) && result.parents?.length === 0 && result.tree?.sha === tree, 'Root commit verification failed');
+                return result.sha;
+              };
+              try {
+                check(context.repo.owner === OWNER && context.repo.repo === REPO, 'Wrong repository context');
+                check(Number.isSafeInteger(currentId) && currentId > 0 && SHA.test(context.sha), 'Invalid execution identity');
+                const event = context.eventName;
+                check((event === 'push' && context.ref === BOOT && context.actor === OWNER) ||
+                  (event === 'schedule' && context.ref === ALIASES[0]) ||
+                  (event === 'workflow_dispatch' && context.actor === OWNER && [...ALIASES, BOOT].includes(context.ref)), 'Unapproved trigger');
+                const repository = (await req('GET', API)).data;
+                check(repository.id === REPO_ID && repository.owner?.id === OWNER_ID &&
+                  repository.node_id === NODE_ID && repository.full_name === `${OWNER}/${REPO}` &&
+                  repository.default_branch === 'development', 'Repository identity/default branch changed');
+                identityVerified = true;
+            
+                const running = (await req('GET', API + '/actions/runs/' + currentId)).data;
+                check(running.id === currentId && running.head_sha === context.sha && Number.isSafeInteger(running.workflow_id), 'Current run identity changed');
+                const own = (await req('GET', API + '/actions/workflows/' + running.workflow_id)).data;
+                check(own.id === running.workflow_id && own.path === SELF, 'Cleanup workflow identity changed');
+                ownId = own.id;
+            
+                const inventory = await refs();
+                const head = inventory[ALIASES[0]];
+                check(SHA.test(head || ''), 'Missing default source head');
+                const current = await commit(head);
+                const self = (await req('GET', API + '/contents/' + SELF, {ref: context.sha})).data;
+                check(self.type === 'file' && self.path === SELF && SHA.test(self.sha), 'Unexpected maintenance workflow source');
+                const legacy = (await req('GET', API + '/actions/workflows/' + LEGACY)).data;
+                check(legacy.path === '.github/workflows/' + LEGACY && own.path === SELF &&
+                  Number.isSafeInteger(legacy.id) && Number.isSafeInteger(own.id), 'Workflow identity changed');
+            
+                const bootstrap = !current.message.startsWith(PREFIX);
+                if (bootstrap) {
+                  check([CLEAN, context.sha].includes(head) && [...ALIASES, BOOT].includes(context.ref), 'Clean bootstrap source changed');
+                  let mailboxSha = null;
+                  if (inventory[MAILBOX] && inventory[MAILBOX] !== INITIAL_REFS[MAILBOX]) {
+                    const comparison = (await req('GET', API + '/compare/' + INITIAL_REFS[MAILBOX] + '...' + inventory[MAILBOX])).data;
+                    check(comparison.status === 'ahead' && Array.isArray(comparison.files) && comparison.files.length <= 3 &&
+                      comparison.files.every(file => ['status.txt', 'mailbox-reply.txt'].includes(file.filename) &&
+                        ['added', 'modified', 'removed'].includes(file.status) && !file.previous_filename), 'Mailbox contains unexpected source changes');
+                    mailboxSha = inventory[MAILBOX];
+                  }
+                  initialUpdates(inventory, context.sha, CLEAN, mailboxSha); // Validate before mutations.
+                  const bootCommit = await commit(context.sha);
+                  check(bootCommit.parents?.length === 1 && bootCommit.parents[0].sha === CLEAN, 'Bootstrap parent changed');
+                  const bootstrapDate = Date.parse(bootCommit.committer?.date);
+                  check(Number.isFinite(bootstrapDate) && bootstrapDate <= Date.now() + 60000, 'Invalid bootstrap timestamp');
+                  const expires = new Date(bootstrapDate + 7 * 24 * 60 * 60 * 1000).toISOString();
+                  check(Date.parse(expires) > Date.now(), 'Maintenance authorization window expired');
+                  state = {schema: 1, repository_id: REPO_ID, pure_tree: PURE_TREE, workflow_blob: self.sha,
+                    bootstrap_sha: context.sha, cutoff: new Date().toISOString(), expires};
+                } else {
+                  state = JSON.parse(current.message.slice(PREFIX.length));
+                  check(state.schema === 1 && state.repository_id === REPO_ID && state.pure_tree === PURE_TREE &&
+                    state.workflow_blob === self.sha && SHA.test(state.bootstrap_sha) &&
+                    Number.isFinite(Date.parse(state.cutoff)) && Date.parse(state.cutoff) <= Date.now(), 'Maintenance state differs');
+                  check(Number.isFinite(Date.parse(state.expires)) && Date.parse(state.expires) > Date.now() &&
+                    Date.parse(state.expires) <= Date.parse(state.cutoff) + 7 * 24 * 60 * 60 * 1000, 'Maintenance authorization window expired');
+                  check(current.parents?.length === 0 && [head, state.bootstrap_sha].includes(context.sha), 'Maintenance lineage changed');
+                  baselineUpdates(inventory, head, head);
+                  baseline = head;
+                }
+            
+                // Construct only an unreferenced tree object, then verify the exact source tree.
+                const maintenanceTree = (await req('POST', API + '/git/trees', {
+                  base_tree: PURE_TREE, tree: [{path: SELF, mode: '100644', type: 'blob', sha: self.sha}]
+                })).data.sha;
+                check(SHA.test(maintenanceTree), 'Invalid maintenance tree');
+                if (bootstrap) {
+                  const bootCommit = await commit(context.sha);
+                  check(bootCommit.tree?.sha === maintenanceTree, 'Bootstrap contains changes beyond the one maintenance workflow');
+                } else check(current.tree?.sha === maintenanceTree, 'Clean source tree changed; stop maintenance');
+            
+                // Stop the external old notifier before deleting its historical runs.
+                await req('PUT', API + '/actions/workflows/' + legacy.id + '/disable');
+                if (bootstrap) {
+                  baseline = await createRoot(maintenanceTree, PREFIX + JSON.stringify(state));
+                  await atomic(initialUpdates(inventory, context.sha, baseline, inventory[MAILBOX]));
+                  baselineUpdates(await refs(), baseline, baseline);
+                  output({status: 'clean_parentless_baseline_installed', baseline, cutoff: state.cutoff});
+                }
+            
+                const considered = new Set();
+                let pending = false;
+                async function purgeRuns(path, query) {
+                  let page = 1;
+                  while (true) {
+                    const data = (await req('GET', path, {...query, per_page: 100, page})).data;
+                    check(Array.isArray(data.workflow_runs), 'Malformed run list');
+                    if (data.workflow_runs.length === 0) return;
+                    const targets = data.workflow_runs.filter(run => eligibleRun(run, state, currentId, legacy.id, own.id, baseline));
+                    let removed = false;
+                    for (const run of targets) {
+                      if (considered.has(run.id)) { pending = true; continue; }
+                      considered.add(run.id);
+                      if (run.status !== 'completed') {
+                        const cancel = await req('POST', API + '/actions/runs/' + run.id + '/cancel', {}, [404, 409]);
+                        if (cancel.status === 202) cancelledRuns++;
+                        pending = true;
+                        continue;
+                      }
+                      const result = await req('DELETE', API + '/actions/runs/' + run.id, {}, [404, 409, 422]);
+                      if ([204, 404].includes(result.status)) { if (result.status === 204) deletedRuns++; removed = true; continue; }
+                      check(false, 'Completed historical run deletion rejected');
+                    }
+                    // Deletions shift pages. Restart safely, retaining in-memory deferred IDs.
+                    if (removed) page = 1;
+                    else page++;
+                    if (!removed && data.workflow_runs.length < 100) return;
+                  }
+                }
+                await purgeRuns(API + '/actions/runs', {created: '<=' + state.cutoff});
+                await purgeRuns(API + '/actions/workflows/' + legacy.id + '/runs', {});
+                await purgeRuns(API + '/actions/workflows/' + own.id + '/runs', {});
+            
+                let page = 1;
+                while (true) {
+                  const data = (await req('GET', API + '/actions/artifacts', {per_page: 100, page})).data;
+                  check(Array.isArray(data.artifacts), 'Malformed artifact list');
+                  if (data.artifacts.length === 0) break;
+                  const targets = data.artifacts.filter(artifact => {
+                    check(Number.isSafeInteger(artifact.id) && Number.isFinite(Date.parse(artifact.created_at)), 'Malformed artifact');
+                    return Date.parse(artifact.created_at) <= Date.parse(state.cutoff);
+                  });
+                  for (const artifact of targets) {
+                    const result = await req('DELETE', API + '/actions/artifacts/' + artifact.id, {}, [404]);
+                    if (result.status === 204) deletedArtifacts++;
+                  }
+                  if (targets.length) page = 1;
+                  else if (data.artifacts.length < 100) break;
+                  else page++;
+                }
+            
+                page = 1;
+                while (true) {
+                  const data = (await req('GET', API + '/actions/caches', {per_page: 100, page})).data;
+                  check(Array.isArray(data.actions_caches), 'Malformed cache list');
+                  if (data.actions_caches.length === 0) break;
+                  const targets = data.actions_caches.filter(cache => {
+                    check(Number.isSafeInteger(cache.id) && Number.isFinite(Date.parse(cache.created_at)), 'Malformed cache');
+                    return Date.parse(cache.created_at) <= Date.parse(state.cutoff);
+                  });
+                  for (const cache of targets) {
+                    const result = await req('DELETE', API + '/actions/caches/' + cache.id, {}, [404]);
+                    if (result.status === 204) deletedCaches++;
+                  }
+                  if (targets.length) page = 1;
+                  else if (data.actions_caches.length < 100) break;
+                  else page++;
+                }
+                if (pending) { output({status: 'pending_cancellation_or_reconciliation', baseline, cutoff: state.cutoff}); return; }
+            
+                // A later source edit or new branch must never be discarded by finalization.
+                client.reserve(8, 2 * 60 * 1000);
+                const finalInventory = await refs();
+                baselineUpdates(finalInventory, baseline, baseline);
+                const final = await createRoot(PURE_TREE, 'Initialize McKernel source and M14/M15 requirements [skip ci]');
+                await atomic(baselineUpdates(finalInventory, baseline, final));
+                baselineUpdates(await refs(), final, final);
+                // The final tree has no maintenance workflow; also disable its stored schedule.
+                await req('PUT', API + '/actions/workflows/' + own.id + '/disable');
+                output({status: 'historical_cleanup_complete', final_root: final, tree: PURE_TREE,
+                  current_cleanup_run_retained: currentId, note: 'Current cleanup run is not historical. Read-only PR refs, cached objects, forks and clones are outside this visible-history reset.'});
+              } catch (error) {
+                if (error instanceof Pause) { output({status: 'resume_next_hour', baseline, cutoff: state?.cutoff, reason: error.message}); return; }
+                if (error instanceof Guard && identityVerified && ownId) {
+                  try {
+                    await req('PUT', API + '/actions/workflows/' + ownId + '/disable');
+                    output({status: 'stopped_for_review', reason: error.message});
+                  } catch (disableError) { core.warning('Cleanup stopped; disabling its schedule failed and needs review.'); }
+                }
+                throw error;
+              }
+            }
+            await resetHistory(github, context, core);

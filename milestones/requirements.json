@@ -1,0 +1,2559 @@
+{
+  "schema": "mckernel-m14-m15-requirements-v1",
+  "common": {
+    "assessment": "unassessed",
+    "assessment_rule": "These are requirements only. No prior implementation, build, test, runtime or acceptance result is imported. Unknown is not zero percent complete and is not a claim that existing code is absent.",
+    "acceptance_order": [
+      "M14",
+      "M15"
+    ],
+    "proof_stages": {
+      "implementation": "Complete supported behavior must be implemented in Rust or reviewed assembly, including substantive callbacks; preserve existing functional semantics.",
+      "focused_checks": "Verify applicable actual-body behavior, ABI, success/error paths and resource lifetimes with the current implementation.",
+      "production_link": "Prove real supported-default selection, compatible ABI, unique source/provider ownership and final production linkage; a partial link or substantive C callback behind a Rust wrapper is insufficient.",
+      "native_validation": "Demonstrate applicable real native behavior and resource restoration on matching artifacts. Model-only checks and compilation do not establish native behavior."
+    },
+    "acceptance_rule": "Every applicable functional subgoal, file condition, explicit check and final integration condition must be demonstrated for the declared supported scope. Explicit gate and milestone acceptance follows that evidence. No unexplained failure, unresolved required provider or unknown implementation owner may be silently excluded.",
+    "weighting": {
+      "top_level": "Original file and integration gates have equal weight within their milestone.",
+      "children": "Declared immediate checklist children have equal weight within their parent; supporting registers and shared dependencies have no additional weight.",
+      "limits": "This structure describes checklist accounting only, not engineering effort, time, line conversion or runtime acceptance. No completion values are assigned in this document."
+    },
+    "supporting_requirements": [
+      {
+        "id": "HOLD-GENERIC",
+        "condition": "Establish valid current scope for universal generic dispatch and exec providers and their source/artifact inputs. Honor actual applicable operation restrictions; a partial provider does not satisfy the complete required entry.",
+        "consumers": [
+          "M14-F03",
+          "M14-F06",
+          "M14-I02"
+        ]
+      },
+      {
+        "id": "SOURCE-SDK-NATIVE",
+        "condition": "Bind supported source, profile, configuration, toolchain and effective source view to each real operation and verify actual operation ownership. Source publication or a dummy gate does not establish execution qualification.",
+        "consumers": [
+          "M14-I02",
+          "M14-I03",
+          "M15-I02",
+          "M15-I03",
+          "M15-I04"
+        ]
+      },
+      {
+        "id": "NATIVE_OWNER_AND_CURRENT_FREE",
+        "condition": "Verify current process/resource ownership, available resources and valid single-owner native execution before running; uncertain operations do not establish resource release.",
+        "consumers": [
+          "M14-I03",
+          "M15-I04"
+        ]
+      },
+      {
+        "id": "SDK_OUTER_MAPPING",
+        "condition": "Bind actual mount/source metadata and the supported diagnostic SDK namespace, including BFD, compiler and transitive dependency identities; guessed remaps or relaxed pins do not establish equivalence.",
+        "consumers": [
+          "M15-F03",
+          "M15-F04",
+          "M15-I03"
+        ]
+      },
+      {
+        "id": "PROVIDER-CLOSURE",
+        "condition": "Resolve every required final-image ABI/provider/linker reference to a genuine matching definition with unique ownership; partial links, stubs and guessed providers do not establish final closure.",
+        "consumers": [
+          "M14-F03",
+          "M14-F06",
+          "M14-I01",
+          "M14-I02"
+        ]
+      },
+      {
+        "id": "PERF-LIVE-CONTRACT",
+        "condition": "Define descriptor kind, live lookup/reference/group ownership, fork/copy and close/free lifetime across teardown from actual participating source contracts. Counter values are not refcounts; a close lock held through VM teardown does not replace a correct lifetime protocol.",
+        "consumers": [
+          "M14-03-05"
+        ]
+      },
+      {
+        "id": "MMAP-XPMEM-CONTRACT",
+        "condition": "Establish mmap/XPMEM caller and participant lock-order and descriptor-lifetime contracts before selecting the caller; qualify the actual supported behavior and cleanup.",
+        "consumers": [
+          "M14-03-03"
+        ]
+      },
+      {
+        "id": "CREDENTIAL-COHORT",
+        "condition": "Bind credential refresh to a compatible error-aware host/core getter in the matching source cohort. Failed snapshots must publish no partial credentials.",
+        "consumers": [
+          "M14-03-05",
+          "M14-I02"
+        ]
+      },
+      {
+        "id": "MATCHED_COHORT",
+        "condition": "Bind one coherent supported source/configuration/toolchain/provider set to the actual compute image, ihk.ko, ihk-smp-x86_64.ko, mcctrl.ko, executors, libraries and installed tools; each required result must refer to that matching delivered cohort.",
+        "consumers": [
+          "M14-I02",
+          "M14-I03",
+          "M15-I01",
+          "M15-I03",
+          "M15-I04"
+        ]
+      },
+      {
+        "id": "M14_ACCEPTANCE_ORDER",
+        "condition": "Complete all M14 file and integration acceptance before final M15 acceptance. Independent M15 source and HOST preparation may proceed in parallel.",
+        "consumers": [
+          "M15-I04"
+        ]
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M14",
+      "title": "Complete Rust and assembly implementation of the supported McKernel LWK",
+      "definition_of_done": "No live McKernel-owned compute-kernel C implementation remains on the supported default co-booted LWK path; the Rust/reviewed-assembly image works with the existing Linux supporting control plane and the practical application/lifecycle baseline.",
+      "architecture": "Supported x86_64 smp-x86 co-booted McKernel with the existing Rocky/Linux control plane. Other architectures/configurations require explicit scope and their applicable inventory and qualification; they are not implicitly qualified.",
+      "top_level_gate_weight": "1/9",
+      "gates": [
+        {
+          "id": "M14-F01",
+          "source": "kernel/mem.c",
+          "target": "kernel/mem.c",
+          "title": "Generic VM, allocation and memory ownership",
+          "requirement": "All supported live implementations from this translation unit and its included headers/macros are Rust/reviewed assembly; no substantive live C callbacks, wrappers or unknown owners remain. Preserve declarations and excluded fallback source where useful.",
+          "functional_subgoals": [
+            {
+              "id": "M14-01-01",
+              "requirement": "Physical/NUMA allocator bootstrap, page bookkeeping and free-page lifecycle; reuse existing page allocator rather than duplicate it."
+            },
+            {
+              "id": "M14-01-02",
+              "requirement": "Kernel heap chunk allocation, cache allocation/free and free-list consolidation; close remaining C allocation/logging callback bodies."
+            },
+            {
+              "id": "M14-01-03",
+              "requirement": "Page and memobj reference ownership, map/unmap accounting and final release; carry explicit last-reference rules into Rust."
+            },
+            {
+              "id": "M14-01-04",
+              "requirement": "User-page lookup, fault-PTE lookup and VM page maintenance across split/shared/large-page cases."
+            },
+            {
+              "id": "M14-01-05",
+              "requirement": "Memory/rusage counters, memory-dump iteration and metadata publication; preserve exact functional counters and error ordering."
+            }
+          ],
+          "checklist_children": [
+            "M14-F01-PRESERVE"
+          ],
+          "validation_requirements": [
+            "Allocator alignment and exhaustion rollback; NUMA fallback; list/lock ordering and concurrent last put.",
+            "Exact physical/free/rss counters and no double release; exercise mapping fault and shared-page lifetime.",
+            "Source selection must be checked against actual production flags, symbols and linked object; do not count helper-only equivalence as retirement."
+          ]
+        },
+        {
+          "id": "M14-F02",
+          "source": "kernel/process.c",
+          "target": "kernel/process.c",
+          "title": "Process, thread, address-space and scheduling lifecycle",
+          "requirement": "All supported live implementations from this translation unit and its included headers/macros are Rust/reviewed assembly; no substantive live C callbacks, wrappers or unknown owners remain. Preserve declarations and excluded fallback source where useful.",
+          "functional_subgoals": [
+            {
+              "id": "M14-02-01",
+              "requirement": "Process/thread/address-space construction, clone ownership and unwind; reuse Rust creation and range orchestration bodies."
+            },
+            {
+              "id": "M14-02-02",
+              "requirement": "Process VM range insertion/split/join/removal and teardown; remove remaining substantive C bridges after parity."
+            },
+            {
+              "id": "M14-02-03",
+              "requirement": "Process/thread hash, PID/TID lookup/reuse and reference-counted final retirement."
+            },
+            {
+              "id": "M14-02-04",
+              "requirement": "Runqueue selection, wakeups, idle transitions, migration/affinity and post-switch release sequencing."
+            },
+            {
+              "id": "M14-02-05",
+              "requirement": "Signal-common/resource-set inheritance, process publication and cross-thread lifetime coordination."
+            }
+          ],
+          "checklist_children": [
+            "M14-F02-PRESERVE"
+          ],
+          "validation_requirements": [
+            "Idle lost-wakeup window, runq_lock/interrupt ordering and CPU status transitions must remain exact.",
+            "Clone/exec/wait/exit repeated in one OS; cancellation/cleanup/PID reuse and allocation failure unwinds.",
+            "Confirm the current linked default scheduling/idle path before declaring replacement."
+          ]
+        },
+        {
+          "id": "M14-F03",
+          "source": "kernel/syscall.c",
+          "target": "kernel/syscall.c",
+          "title": "Generic syscall, process lifecycle and memory syscall orchestration",
+          "requirement": "All supported live implementations from this translation unit and its included headers/macros are Rust/reviewed assembly; no substantive live C callbacks, wrappers or unknown owners remain. Preserve declarations and excluded fallback source where useful.",
+          "functional_subgoals": [
+            {
+              "id": "M14-03-01",
+              "requirement": "Syscall dispatch and Linux offload request/reply lifecycle, preserving context ABI and exactly-once completion.",
+              "checklist_children": [
+                "M14-03-01-UTIL",
+                "M14-03-01-DEFAULT",
+                "M14-03-01-FUNCTIONAL"
+              ]
+            },
+            {
+              "id": "M14-03-02",
+              "requirement": "Process-control syscalls: fork/exec/wait/exit, ptrace relationships and final reaping/host cleanup.",
+              "checklist_children": [
+                "M14-03-02-FORK",
+                "M14-03-02-DEFAULT",
+                "M14-03-02-FUNCTIONAL"
+              ]
+            },
+            {
+              "id": "M14-03-03",
+              "requirement": "VM syscalls: mmap/munmap/mprotect/brk/remap, NUMA policies and process_vm orchestration; close subordinate C callbacks.",
+              "checklist_children": [
+                "M14-03-03-MUNMAP",
+                "M14-03-03-DEFAULT",
+                "M14-03-03-FUNCTIONAL"
+              ]
+            },
+            {
+              "id": "M14-03-04",
+              "requirement": "Signal/futex/time scheduling syscalls: signal masks/actions/altstack, robust-list cleanup, waits/wakes and interruption/restart.",
+              "checklist_children": [
+                "M14-03-04-ALTSTACK",
+                "M14-03-04-FORWARD",
+                "M14-03-04-DEFAULT",
+                "M14-03-04-FUNCTIONAL"
+              ]
+            },
+            {
+              "id": "M14-03-05",
+              "requirement": "Credentials/resource limits/scheduling policy and SysV SHM/perf/file wrapper paths; preserve validation and forwarding semantics.",
+              "checklist_children": [
+                "M14-03-05-CREDS",
+                "M14-03-05-PERF-WIRE",
+                "M14-03-05-DEFAULT",
+                "M14-03-05-FUNCTIONAL"
+              ]
+            }
+          ],
+          "checklist_children": [
+            "M14-03-01",
+            "M14-03-02",
+            "M14-03-03",
+            "M14-03-04",
+            "M14-03-05",
+            "M14-F03-ADAPTER-LINK",
+            "M14-F03-SIGNAL-LINK",
+            "M14-F03-DEFAULT",
+            "M14-F03-FUNCTIONAL",
+            "M14-F03-ACCEPT"
+          ],
+          "validation_requirements": [
+            "Clone child visibility, wait status/reaping, exec failure restoration and final host owner release.",
+            "Usercopy failure/order, lock lifetime and partial VM side-effect unwind; ABI errno and restart behavior.",
+            "Futex wake count/timeouts/cancellation, signal-frame interaction, same-session repetition and exact resource restoration.",
+            "Separate supported feature configuration from dormant optional C branches; final milestone must state whether those are ported, retired or excluded."
+          ]
+        },
+        {
+          "id": "M14-F04",
+          "source": "arch/x86_64/kernel/cpu.c",
+          "target": "arch/x86_64/kernel/cpu.c",
+          "title": "x86 CPU, interrupt, processor state and context support",
+          "requirement": "All supported live implementations from this translation unit and its included headers/macros are Rust/reviewed assembly; no substantive live C callbacks, wrappers or unknown owners remain. Preserve declarations and excluded fallback source where useful.",
+          "functional_subgoals": [
+            {
+              "id": "M14-04-01",
+              "requirement": "CPU register/interrupt/atomic primitives with reviewed assembly boundaries and exact memory ordering."
+            },
+            {
+              "id": "M14-04-02",
+              "requirement": "CPU/AP startup, GDT/IDT/TSS and syscall entry initialization, LAPIC/IPI/timer and clock setup orchestration."
+            },
+            {
+              "id": "M14-04-03",
+              "requirement": "Context switching, TLS installation, runqueue lock handoff and post-switch process retirement."
+            },
+            {
+              "id": "M14-04-04",
+              "requirement": "FPU/XSAVE ownership: allocate/save/copy/restore/clear/release, signal handoff and fault recovery."
+            },
+            {
+              "id": "M14-04-05",
+              "requirement": "CPU-local diagnostics/context access and register/performance state housekeeping."
+            }
+          ],
+          "checklist_children": [
+            "M14-F04-PRESERVE"
+          ],
+          "validation_requirements": [
+            "XSAVE masks/sizes/alignment and SSE/default-image initialization; FP state across threads/signals and child copies.",
+            "Reviewed assembly preserves calling conventions, stack/register state and context return value; CPU-local offsets verified against actual headers.",
+            "Interrupt enable/disable and runqueue lock restoration; AP boot/timer/IPI requires matching native coverage in the declared supported scope."
+          ]
+        },
+        {
+          "id": "M14-F05",
+          "source": "arch/x86_64/kernel/memory.c",
+          "target": "arch/x86_64/kernel/memory.c",
+          "title": "x86 page-table, address translation and user-copy support",
+          "requirement": "All supported live implementations from this translation unit and its included headers/macros are Rust/reviewed assembly; no substantive live C callbacks, wrappers or unknown owners remain. Preserve declarations and excluded fallback source where useful.",
+          "functional_subgoals": [
+            {
+              "id": "M14-05-01",
+              "requirement": "Early allocation and boot page-table construction, normal/fixed/Linux/vsyscall mapping regions and page-table destruction."
+            },
+            {
+              "id": "M14-05-02",
+              "requirement": "PTE encode/decode, level/page-size selection, large-page split/merge and mapping attributes."
+            },
+            {
+              "id": "M14-05-03",
+              "requirement": "Page-table walkers, lookup/map/unmap/replace and fault-PTE translation, including partial failure ownership."
+            },
+            {
+              "id": "M14-05-04",
+              "requirement": "TLB invalidation/load-page-table and CPU synchronization with reviewed architecture instructions."
+            },
+            {
+              "id": "M14-05-05",
+              "requirement": "Usercopy and process-VM verify/read/write/patch entrypoints, bounded mapping lifetimes and fault fixups."
+            }
+          ],
+          "checklist_children": [
+            "M14-F05-PRESERVE"
+          ],
+          "validation_requirements": [
+            "4KiB/large/1GiB tables and boundary crossings; ownership of allocated page-table levels on failure.",
+            "TLB visibility and memory ordering; usercopy partial transfer/fault recovery and source/destination bounds.",
+            "Kernel/user mapping ABI and actual boot table layout; prove symbols/default flags in the artifact before native mapping regression credit."
+          ]
+        },
+        {
+          "id": "M14-F06",
+          "source": "arch/x86_64/kernel/syscall.c",
+          "target": "arch/x86_64/kernel/syscall.c",
+          "title": "x86 syscall ABI, signal frame, ptrace and architecture memory operations",
+          "requirement": "All supported live implementations from this translation unit and its included headers/macros are Rust/reviewed assembly; no substantive live C callbacks, wrappers or unknown owners remain. Preserve declarations and excluded fallback source where useful.",
+          "functional_subgoals": [
+            {
+              "id": "M14-06-01",
+              "requirement": "Architecture syscall wrappers and arch_prctl/TLS/clone/mmap/shm argument/context translation.",
+              "checklist_children": [
+                "M14-06-01-DEFAULT",
+                "M14-06-01-FUNCTIONAL"
+              ]
+            },
+            {
+              "id": "M14-06-02",
+              "requirement": "Signal delivery and rt_sigreturn context/frame/alternate-stack/xstate construction and restoration.",
+              "checklist_children": [
+                "M14-06-02-DEFAULT",
+                "M14-06-02-FUNCTIONAL"
+              ]
+            },
+            {
+              "id": "M14-06-03",
+              "requirement": "Ptrace general/FP/xstate/debug registers and syscall-event reporting with correct stop/wakeup ordering.",
+              "checklist_children": [
+                "M14-06-03-REGSET",
+                "M14-06-03-DEFAULT",
+                "M14-06-03-FUNCTIONAL"
+              ]
+            },
+            {
+              "id": "M14-06-04",
+              "requirement": "vDSO setup, process mappings and time-page/TSC conversion publication.",
+              "checklist_children": [
+                "M14-06-04-DEFAULT",
+                "M14-06-04-FUNCTIONAL"
+              ]
+            },
+            {
+              "id": "M14-06-05",
+              "requirement": "Cross-process memory read/write and move-pages orchestration, target lifetime and NUMA callback ownership.",
+              "checklist_children": [
+                "M14-06-05-DEFAULT",
+                "M14-06-05-FUNCTIONAL"
+              ]
+            }
+          ],
+          "checklist_children": [
+            "M14-06-01",
+            "M14-06-02",
+            "M14-06-03",
+            "M14-06-04",
+            "M14-06-05",
+            "M14-F06-FIVE-LINK",
+            "M14-F06-ZERO-C-OBJECT",
+            "M14-F06-DEFAULT",
+            "M14-F06-FUNCTIONAL",
+            "M14-F06-ACCEPT"
+          ],
+          "validation_requirements": [
+            "Signal ABI alignment/masks, nested altstack and invalid frames; XRSTOR fault recovery and required FP correctness fixes.",
+            "Ptrace stop/resume/register-set sizes and process/thread reference lifetime.",
+            "vDSO page permissions/layout and time monotonicity; process_vm partial copy and target exit races."
+          ]
+        },
+        {
+          "id": "M14-I01",
+          "title": "Account for the final supported compute image",
+          "requirement": "Reconcile all emitted executable implementation with the final selected sources and link inputs. Zero live McKernel-owned compute-C implementations; resolve unknown owners and included-header/macro bodies. Check the ABI witness stubs are absent/inert at runtime rather than assuming every C input requires porting. If another active file is discovered, add it with provenance.",
+          "checklist_children": [
+            "M14-I01-E1",
+            "M14-I01-E2",
+            "M14-I01-E3",
+            "M14-I01-ACCEPT"
+          ]
+        },
+        {
+          "id": "M14-I02",
+          "title": "Deliver a coherent reproducible Rust/assembly image",
+          "requirement": "Record the real default build/config/toolchain and matching image/modules, with all file cutovers linked and unchanged required capabilities preserved. do not require an all-Rust Linux/control plane or a C-free compiler toolchain.",
+          "checklist_children": [
+            "M14-I02-E1",
+            "M14-I02-E2",
+            "M14-I02-E3",
+            "M14-I02-ACCEPT"
+          ]
+        },
+        {
+          "id": "M14-I03",
+          "title": "Validate useful applications and lifecycle on the final cutover image",
+          "requirement": "Qualify useful applications and required process, mapping, thread, signal and lifecycle behavior on the final cutover image, and run the affected regressions. Preserve the supported functional application/lifecycle baseline and restore resources. No new broad hardware, exposure quota or exhaustive unsupported-operation matrix is imposed.",
+          "checklist_children": [
+            "M14-I03-E1",
+            "M14-I03-E2",
+            "M14-I03-E3",
+            "M14-I03-ACCEPT"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "M14-03-01-UTIL",
+          "parent": "M14-03-01",
+          "condition": "Verify util_thread argument5 initialization and defined allocation/attribute/error branches."
+        },
+        {
+          "id": "M14-03-01-DEFAULT",
+          "parent": "M14-03-01",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-03-01-FUNCTIONAL",
+          "parent": "M14-03-01",
+          "condition": "The matched guest/host agree on request layouts and initialized arguments; every admitted request has exactly one terminal completion, and buffers/providers remain live through their final borrow. Required universal dispatch and UTI/drain behavior is covered without substituting a partial-exec-excluding provider."
+        },
+        {
+          "id": "M14-03-02-FORK",
+          "parent": "M14-03-02",
+          "condition": "Verify fork constructor correction against16 actual-branch cases."
+        },
+        {
+          "id": "M14-03-02-DEFAULT",
+          "parent": "M14-03-02",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-03-02-FUNCTIONAL",
+          "parent": "M14-03-02",
+          "condition": "The matching image must preserve required fork/exec/wait/exit results, initialized child state, ptrace stop/wakeup ordering and exactly-once host/process/reference cleanup on defined success and error paths. Qualify the complete exec/ACK/TID behavior using genuine eligible providers."
+        },
+        {
+          "id": "M14-03-03-MUNMAP",
+          "parent": "M14-03-03",
+          "condition": "Verify lock/unlock/mutator prerequisites and defined writer transaction behavior."
+        },
+        {
+          "id": "M14-03-03-DEFAULT",
+          "parent": "M14-03-03",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-03-03-FUNCTIONAL",
+          "parent": "M14-03-03",
+          "condition": "The selected mmap/munmap/mprotect/brk/remap and NUMA/process-VM implementations must preserve required range/error results, real writer lock/unlock/mutator ordering, mappings and callback/reference lifetimes. Resolve XPMEM caller lock-order and descriptor-lifetime requirements through the actual participating source contracts before selecting the caller."
+        },
+        {
+          "id": "M14-03-04-ALTSTACK",
+          "parent": "M14-03-04",
+          "condition": "Verify altstack input snapshot with identical/partial overlaps and normal/error controls."
+        },
+        {
+          "id": "M14-03-04-FORWARD",
+          "parent": "M14-03-04",
+          "condition": "Verify real-ABI payload forwarding and paired opt-in selector behavior."
+        },
+        {
+          "id": "M14-03-04-DEFAULT",
+          "parent": "M14-03-04",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-03-04-FUNCTIONAL",
+          "parent": "M14-03-04",
+          "condition": "Matching-image signal masks/actions and altstack updates preserve requests and aliases; futex/robust cleanup, waits, wakes, interruption/restart and time behavior meet their existing defined contracts with no lost completion, stale callback or leaked owner."
+        },
+        {
+          "id": "M14-03-05-CREDS",
+          "parent": "M14-03-05",
+          "condition": "Compile two credential entries and verify captured snapshot failure/no publication behavior."
+        },
+        {
+          "id": "M14-03-05-PERF-WIRE",
+          "parent": "M14-03-05",
+          "condition": "Verify perf request wire zeroing and defined error/counter behavior."
+        },
+        {
+          "id": "M14-03-05-DEFAULT",
+          "parent": "M14-03-05",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-03-05-FUNCTIONAL",
+          "parent": "M14-03-05",
+          "condition": "Credential refresh failures publish no partial fields and bind the real error-aware host getter; required limits/scheduling/SHM/file forwarding preserves existing results and ownership. Perf lookup/group/read/copy/close/free uses an actual reviewed live-reference contract, including teardown and fork, rather than counter values or callback identity as a lifetime pin."
+        },
+        {
+          "id": "M14-06-01-DEFAULT",
+          "parent": "M14-06-01",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-06-01-FUNCTIONAL",
+          "parent": "M14-06-01",
+          "condition": "The supported x86_64 TLS/arch_prctl and clone/mmap/SHM wrappers agree with the selected real ABI and preserve values, results and required context behavior in the matching image."
+        },
+        {
+          "id": "M14-06-02-DEFAULT",
+          "parent": "M14-06-02",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-06-02-FUNCTIONAL",
+          "parent": "M14-06-02",
+          "condition": "Signal/rt_sigreturn paths restore the selected signal frame, alternate stack, register context and configured xstate with the required normal/error behavior and genuine providers on the matching image."
+        },
+        {
+          "id": "M14-06-03-REGSET",
+          "parent": "M14-06-03",
+          "condition": "Verify both supported regsets/directions reject non-eight-byte element lengths."
+        },
+        {
+          "id": "M14-06-03-DEFAULT",
+          "parent": "M14-06-03",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-06-03-FUNCTIONAL",
+          "parent": "M14-06-03",
+          "condition": "Both supported regsets and directions retain whole-eight-byte length validation, configured xstate/copy results, and required register/debug-state plus stop/wakeup/event ordering on the matching image; unavailable HOST ptrace control is not counted as passed."
+        },
+        {
+          "id": "M14-06-04-DEFAULT",
+          "parent": "M14-06-04",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-06-04-FUNCTIONAL",
+          "parent": "M14-06-04",
+          "condition": "The selected vDSO/process mappings and time-page/TSC publication have genuine provider ownership and preserve required mapping/publication/time behavior on the matching image."
+        },
+        {
+          "id": "M14-06-05-DEFAULT",
+          "parent": "M14-06-05",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-06-05-FUNCTIONAL",
+          "parent": "M14-06-05",
+          "condition": "Cross-process memory/move-pages preserve required data/error results, target references and NUMA callback lifetimes through completion and cleanup on the matching image."
+        },
+        {
+          "id": "M14-F01-PRESERVE",
+          "parent": "M14-F01",
+          "condition": "Establish the complete supported file contract across all of its functional subgoals. All supported live implementations from this translation unit and its included headers/macros are Rust/reviewed assembly; no substantive live C callbacks, wrappers or unknown owners remain. Preserve declarations and excluded fallback source where useful. Demonstrate implementation, focused behavior/ABI checks, actual supported-default production linkage and matching native behavior for the current source. No prior file acceptance is assumed."
+        },
+        {
+          "id": "M14-F02-PRESERVE",
+          "parent": "M14-F02",
+          "condition": "Establish the complete supported file contract across all of its functional subgoals. All supported live implementations from this translation unit and its included headers/macros are Rust/reviewed assembly; no substantive live C callbacks, wrappers or unknown owners remain. Preserve declarations and excluded fallback source where useful. Demonstrate implementation, focused behavior/ABI checks, actual supported-default production linkage and matching native behavior for the current source. No prior file acceptance is assumed."
+        },
+        {
+          "id": "M14-F03-ADAPTER-LINK",
+          "parent": "M14-F03",
+          "condition": "Eight existing F03 adapters joined with real F06/core/signal providers."
+        },
+        {
+          "id": "M14-F03-SIGNAL-LINK",
+          "parent": "M14-F03",
+          "condition": "Two signal-forward entries compile/link with real generic-forwarding provider and paired opt-in selectors."
+        },
+        {
+          "id": "M14-F03-DEFAULT",
+          "parent": "M14-F03",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-F03-FUNCTIONAL",
+          "parent": "M14-F03",
+          "condition": "Qualify generic dispatch/process/MM/signal/credential/file syscall behavior and lifetime on the matching admissible coherent image; exact matching proof has no unresolved required owner, ABI/provider obligation, unexplained failure or unreviewed project-C implementation."
+        },
+        {
+          "id": "M14-F04-PRESERVE",
+          "parent": "M14-F04",
+          "condition": "Establish the complete supported file contract across all of its functional subgoals. All supported live implementations from this translation unit and its included headers/macros are Rust/reviewed assembly; no substantive live C callbacks, wrappers or unknown owners remain. Preserve declarations and excluded fallback source where useful. Demonstrate implementation, focused behavior/ABI checks, actual supported-default production linkage and matching native behavior for the current source. No prior file acceptance is assumed."
+        },
+        {
+          "id": "M14-F05-PRESERVE",
+          "parent": "M14-F05",
+          "condition": "Establish the complete supported file contract across all of its functional subgoals. All supported live implementations from this translation unit and its included headers/macros are Rust/reviewed assembly; no substantive live C callbacks, wrappers or unknown owners remain. Preserve declarations and excluded fallback source where useful. Demonstrate implementation, focused behavior/ABI checks, actual supported-default production linkage and matching native behavior for the current source. No prior file acceptance is assumed."
+        },
+        {
+          "id": "M14-F06-FIVE-LINK",
+          "parent": "M14-F06",
+          "condition": "Compile five architecture entries and real signal providers; partial link without duplicate original providers."
+        },
+        {
+          "id": "M14-F06-ZERO-C-OBJECT",
+          "parent": "M14-F06",
+          "condition": "Observe zero text/data/bss and zero C text definitions in admitted architecture C translation unit."
+        },
+        {
+          "id": "M14-F06-DEFAULT",
+          "parent": "M14-F06",
+          "condition": "Every required original region in this scope has a complete implementation/selection mapping to Rust or allowed assembly, compatible actual ABI/providers, and a unique supported-default definition in the coherent image; no required behavior is supplied by a unqualified object, guessed provider, live project C or compiler-elided placeholder."
+        },
+        {
+          "id": "M14-F06-FUNCTIONAL",
+          "parent": "M14-F06",
+          "condition": "Qualify architecture ABI, signal/context/xstate, ptrace, mappings/time and cross-process-memory behavior on the matching admissible coherent image; exact matching proof has no unresolved required owner, ABI/provider obligation, unexplained failure or unreviewed project-C implementation."
+        },
+        {
+          "id": "M14-I01-E1",
+          "parent": "M14-I01",
+          "condition": "Establish final selected/emitted compute ownership manifest across original sources, headers, macros, callbacks and unknown owners; exact matching proof has no unresolved required owner, ABI/provider obligation, unexplained failure or unreviewed project-C implementation. The ownership manifest covers original sources, emitted headers/macros/callbacks and every unknown owner, and distinguishes legitimate Linux/third-party/generated code from project runtime."
+        },
+        {
+          "id": "M14-I01-E2",
+          "parent": "M14-I01",
+          "condition": "Verify each live project compute implementation is Rust or permitted assembly and real ABI/provider ownership is unique in supported default final image; exact matching proof has no unresolved required owner, ABI/provider obligation, unexplained failure or unreviewed project-C implementation. The ownership manifest covers original sources, emitted headers/macros/callbacks and every unknown owner, and distinguishes legitimate Linux/third-party/generated code from project runtime."
+        },
+        {
+          "id": "M14-I01-E3",
+          "parent": "M14-I01",
+          "condition": "Retire live C only after complete replacement and actual final selection/link proof; retained references and compiler-elided source do not prove replacement; exact matching proof has no unresolved required owner, ABI/provider obligation, unexplained failure or unreviewed project-C implementation. The ownership manifest covers original sources, emitted headers/macros/callbacks and every unknown owner, and distinguishes legitimate Linux/third-party/generated code from project runtime."
+        },
+        {
+          "id": "M14-I02-E1",
+          "parent": "M14-I02",
+          "condition": "Obtain eligible universal generic/exec cohort and actual source-custody/SDK/toolchain bindings; exact matching proof has no unresolved required owner, ABI/provider obligation, unexplained failure or unreviewed project-C implementation. Source/config/toolchain, genuine linker/provider closure, image and matching module identities are reproducible from the bound inputs; a partial ld-r is not the result."
+        },
+        {
+          "id": "M14-I02-E2",
+          "parent": "M14-I02",
+          "condition": "Build/link reproducibly from exact default source/config/toolchain into coherent matching image and modules with all real providers; exact matching proof has no unresolved required owner, ABI/provider obligation, unexplained failure or unreviewed project-C implementation. Source/config/toolchain, genuine linker/provider closure, image and matching module identities are reproducible from the bound inputs; a partial ld-r is not the result."
+        },
+        {
+          "id": "M14-I02-E3",
+          "parent": "M14-I02",
+          "condition": "Record actual artifact/source ownership and clean matching replay; code publication or partial links alone are insufficient; exact matching proof has no unresolved required owner, ABI/provider obligation, unexplained failure or unreviewed project-C implementation. Source/config/toolchain, genuine linker/provider closure, image and matching module identities are reproducible from the bound inputs; a partial ld-r is not the result."
+        },
+        {
+          "id": "M14-I03-E1",
+          "parent": "M14-I03",
+          "condition": "Obtain exact one-owner native/source-view/current-free admission for the coherent matched image/modules; exact matching proof has no unresolved required owner, ABI/provider obligation, unexplained failure or unreviewed project-C implementation. Workload results, descriptor/reference/callback ownership, assigned CPUs/RAM and all resource restoration observations refer to that same coherent image/module cohort; no additional broad qualification quota is introduced."
+        },
+        {
+          "id": "M14-I03-E2",
+          "parent": "M14-I03",
+          "condition": "Run matching useful applications and required process/memory/thread/signal behavior on that cohort; exact matching proof has no unresolved required owner, ABI/provider obligation, unexplained failure or unreviewed project-C implementation. Workload results, descriptor/reference/callback ownership, assigned CPUs/RAM and all resource restoration observations refer to that same coherent image/module cohort; no additional broad qualification quota is introduced."
+        },
+        {
+          "id": "M14-I03-E3",
+          "parent": "M14-I03",
+          "condition": "Demonstrate native lifecycle and resource restoration with exact live resource identities and outcomes, and accept M14 only when all original file and integration requirements are satisfied. Required owner, ABI/provider, failure and project-C implementation obligations must be resolved. Workload results, descriptor/reference/callback lifetimes, assigned CPUs/RAM and restoration observations must refer to the same coherent image/module cohort."
+        },
+        {
+          "id": "M14-F03-ACCEPT",
+          "parent": "M14-F03",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M14-F06-ACCEPT",
+          "parent": "M14-F06",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M14-I01-ACCEPT",
+          "parent": "M14-I01",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M14-I02-ACCEPT",
+          "parent": "M14-I02",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M14-I03-ACCEPT",
+          "parent": "M14-I03",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        }
+      ],
+      "supported_profile": {
+        "BUILD_TARGET": "smp-x86",
+        "ENABLE_RUST_KERNEL": "ON",
+        "MCKERNEL_HOST_IRQ_ABI": "linux-6.12",
+        "ENABLE_NATIVE_FORK_OWNED_TRANSACTION": "ON",
+        "ENABLE_PERF": "ON",
+        "ENABLE_RUSAGE": "ON",
+        "ENABLE_TOFU": "OFF",
+        "ENABLE_FUGAKU_HACKS": "OFF",
+        "ENABLE_UBSAN": "OFF",
+        "ENABLE_PER_CPU_ALLOC_CACHE": "OFF",
+        "ENABLE_NATIVE_SYSFS_VERIFY": "OFF"
+      },
+      "allowed_remaining_source": [
+        "Reviewed assembly",
+        "Linux control-plane compatibility C",
+        "Non-executable public ABI declarations",
+        "Unused reference/fallback C outside the selected default compute implementation",
+        "Vendor/generated/test sources outside the compute-kernel ownership scope"
+      ],
+      "scope_constraints": [
+        "Preserve functional CPU/process correctness, required capabilities and supported behavior during replacement; do not obtain a zero-C count by disabling a supported capability.",
+        "Executable implementation in included headers, macros and callbacks is in scope. Resolve every unknown owner and any additional selected compute implementation.",
+        "Unused reference/fallback C and non-executable ABI declarations may remain. ABI-witness stubs must be absent or inert at runtime; zero runtime project C does not require a C-free compiler toolchain.",
+        "Linux/control-plane compatibility C is outside M14; project-owned custom runtime outside the compute kernel is covered by M15."
+      ],
+      "provider_bindings": {
+        "requirement": "Every required selected-image reference must resolve to its genuine matching source or linker definition with compatible ABI and unique ownership. No guessed layout, stub or symbol-renaming workaround substitutes for an implementation. Reconcile these named references with the current build; they are not separate acceptance weights or standalone build quotas.",
+        "entries": [
+          {
+            "id": "PROVIDER:__start___verbose",
+            "symbol": "__start___verbose"
+          },
+          {
+            "id": "PROVIDER:__stop___verbose",
+            "symbol": "__stop___verbose"
+          },
+          {
+            "id": "PROVIDER:_end",
+            "symbol": "_end"
+          },
+          {
+            "id": "PROVIDER:_head",
+            "symbol": "_head"
+          },
+          {
+            "id": "PROVIDER:do_fork",
+            "symbol": "do_fork"
+          },
+          {
+            "id": "PROVIDER:do_mmap",
+            "symbol": "do_mmap"
+          },
+          {
+            "id": "PROVIDER:do_setresgid",
+            "symbol": "do_setresgid"
+          },
+          {
+            "id": "PROVIDER:do_setresuid",
+            "symbol": "do_setresuid"
+          },
+          {
+            "id": "PROVIDER:do_syscall",
+            "symbol": "do_syscall"
+          },
+          {
+            "id": "PROVIDER:exit_group_current_pid_bridge",
+            "symbol": "exit_group_current_pid_bridge"
+          },
+          {
+            "id": "PROVIDER:exit_group_log_bridge",
+            "symbol": "exit_group_log_bridge"
+          },
+          {
+            "id": "PROVIDER:exit_group_terminate_bridge",
+            "symbol": "exit_group_terminate_bridge"
+          },
+          {
+            "id": "PROVIDER:f03_brk_debug_v1",
+            "symbol": "f03_brk_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_check_signal_empty_debug",
+            "symbol": "f03_check_signal_empty_debug"
+          },
+          {
+            "id": "PROVIDER:f03_clear_host_pte_binding_v1",
+            "symbol": "f03_clear_host_pte_binding_v1"
+          },
+          {
+            "id": "PROVIDER:f03_do_exit_debug_v2",
+            "symbol": "f03_do_exit_debug_v2"
+          },
+          {
+            "id": "PROVIDER:f03_do_munmap_binding_v1",
+            "symbol": "f03_do_munmap_binding_v1"
+          },
+          {
+            "id": "PROVIDER:f03_do_munmap_log_debug_v1",
+            "symbol": "f03_do_munmap_log_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_exit_notify_debug",
+            "symbol": "f03_exit_notify_debug"
+          },
+          {
+            "id": "PROVIDER:f03_futex_log_debug_v2",
+            "symbol": "f03_futex_log_debug_v2"
+          },
+          {
+            "id": "PROVIDER:f03_futex_retained_providers_v1",
+            "symbol": "f03_futex_retained_providers_v1"
+          },
+          {
+            "id": "PROVIDER:f03_kill_log_debug_v1",
+            "symbol": "f03_kill_log_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_mbind_alloc_source_file_v1",
+            "symbol": "f03_mbind_alloc_source_file_v1"
+          },
+          {
+            "id": "PROVIDER:f03_mbind_alloc_source_line_v1",
+            "symbol": "f03_mbind_alloc_source_line_v1"
+          },
+          {
+            "id": "PROVIDER:f03_mckfd_alloc_origin_file_v1",
+            "symbol": "f03_mckfd_alloc_origin_file_v1"
+          },
+          {
+            "id": "PROVIDER:f03_mckfd_alloc_origin_line_v1",
+            "symbol": "f03_mckfd_alloc_origin_line_v1"
+          },
+          {
+            "id": "PROVIDER:f03_mckfd_free_origin_file_v1",
+            "symbol": "f03_mckfd_free_origin_file_v1"
+          },
+          {
+            "id": "PROVIDER:f03_mckfd_free_origin_line_v1",
+            "symbol": "f03_mckfd_free_origin_line_v1"
+          },
+          {
+            "id": "PROVIDER:f03_memlock_debug_v1",
+            "symbol": "f03_memlock_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_mincore_debug_v1",
+            "symbol": "f03_mincore_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_mprotect_debug_v1",
+            "symbol": "f03_mprotect_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_mprotect_providers_v1",
+            "symbol": "f03_mprotect_providers_v1"
+          },
+          {
+            "id": "PROVIDER:f03_mremap_debug_v1",
+            "symbol": "f03_mremap_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_msync_debug_v1",
+            "symbol": "f03_msync_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_munmap_public_debug_v1",
+            "symbol": "f03_munmap_public_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_perf_allocation_binding_v1",
+            "symbol": "f03_perf_allocation_binding_v1"
+          },
+          {
+            "id": "PROVIDER:f03_perf_counter_providers_v1",
+            "symbol": "f03_perf_counter_providers_v1"
+          },
+          {
+            "id": "PROVIDER:f03_perf_descriptor_layout_v1",
+            "symbol": "f03_perf_descriptor_layout_v1"
+          },
+          {
+            "id": "PROVIDER:f03_perf_event_layout_v1",
+            "symbol": "f03_perf_event_layout_v1"
+          },
+          {
+            "id": "PROVIDER:f03_perf_ioctl_data_v1",
+            "symbol": "f03_perf_ioctl_data_v1"
+          },
+          {
+            "id": "PROVIDER:f03_perf_mmap_binding_v1",
+            "symbol": "f03_perf_mmap_binding_v1"
+          },
+          {
+            "id": "PROVIDER:f03_perf_read_layout_v1",
+            "symbol": "f03_perf_read_layout_v1"
+          },
+          {
+            "id": "PROVIDER:f03_perf_read_providers_v1",
+            "symbol": "f03_perf_read_providers_v1"
+          },
+          {
+            "id": "PROVIDER:f03_process_cleanup_missing_debug_v1",
+            "symbol": "f03_process_cleanup_missing_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_ptrace_attach_parent_debug",
+            "symbol": "f03_ptrace_attach_parent_debug"
+          },
+          {
+            "id": "PROVIDER:f03_ptrace_control_debug",
+            "symbol": "f03_ptrace_control_debug"
+          },
+          {
+            "id": "PROVIDER:f03_ptrace_detach_source_file",
+            "symbol": "f03_ptrace_detach_source_file"
+          },
+          {
+            "id": "PROVIDER:f03_ptrace_entry_debug_v1",
+            "symbol": "f03_ptrace_entry_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_ptrace_entry_ops_v1",
+            "symbol": "f03_ptrace_entry_ops_v1"
+          },
+          {
+            "id": "PROVIDER:f03_ptrace_text_debug",
+            "symbol": "f03_ptrace_text_debug"
+          },
+          {
+            "id": "PROVIDER:f03_remap_file_debug_v1",
+            "symbol": "f03_remap_file_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_rt_sigtimedwait_source_file",
+            "symbol": "f03_rt_sigtimedwait_source_file"
+          },
+          {
+            "id": "PROVIDER:f03_sched_setparam_debug_v1",
+            "symbol": "f03_sched_setparam_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_search_debug_v1",
+            "symbol": "f03_search_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_settimeofday_debug_v1",
+            "symbol": "f03_settimeofday_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmat_data_v1",
+            "symbol": "f03_shmat_data_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmat_log_bridge_debug_v1",
+            "symbol": "f03_shmat_log_bridge_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmctl_log_bridge_debug_v1",
+            "symbol": "f03_shmctl_log_bridge_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmctl_offsets_v1",
+            "symbol": "f03_shmctl_offsets_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmctl_providers_v1",
+            "symbol": "f03_shmctl_providers_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmdt_data_v1",
+            "symbol": "f03_shmdt_data_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmdt_debug_v1",
+            "symbol": "f03_shmdt_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmdt_log_bridge_debug_v1",
+            "symbol": "f03_shmdt_log_bridge_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmget_constants_v1",
+            "symbol": "f03_shmget_constants_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmget_debug_v1",
+            "symbol": "f03_shmget_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_shmobj_lookup_data_v1",
+            "symbol": "f03_shmobj_lookup_data_v1"
+          },
+          {
+            "id": "PROVIDER:f03_swapout_callback_debug_v1",
+            "symbol": "f03_swapout_callback_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_syscall_dispatch_binding_v1",
+            "symbol": "f03_syscall_dispatch_binding_v1"
+          },
+          {
+            "id": "PROVIDER:f03_syscall_entry_config_v1",
+            "symbol": "f03_syscall_entry_config_v1"
+          },
+          {
+            "id": "PROVIDER:f03_syscall_entry_debug_v1",
+            "symbol": "f03_syscall_entry_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_syscall_get_mempolicy_log_bridge_debug_v1",
+            "symbol": "f03_syscall_get_mempolicy_log_bridge_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_syscall_madvise_log_bridge_debug_v1",
+            "symbol": "f03_syscall_madvise_log_bridge_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_syscall_mbind_entry_log_bridge_debug_v1",
+            "symbol": "f03_syscall_mbind_entry_log_bridge_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_syscall_mbind_log_bridge_debug_v1",
+            "symbol": "f03_syscall_mbind_log_bridge_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_syscall_migrate_pages_log_bridge_debug_v1",
+            "symbol": "f03_syscall_migrate_pages_log_bridge_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_syscall_set_mempolicy_log_bridge_debug_v1",
+            "symbol": "f03_syscall_set_mempolicy_log_bridge_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_vm_policy_clear_alloc_debug_v1",
+            "symbol": "f03_vm_policy_clear_alloc_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_vm_policy_clear_alloc_line_v1",
+            "symbol": "f03_vm_policy_clear_alloc_line_v1"
+          },
+          {
+            "id": "PROVIDER:f03_vm_policy_clear_free_line_v1",
+            "symbol": "f03_vm_policy_clear_free_line_v1"
+          },
+          {
+            "id": "PROVIDER:f03_vm_policy_clear_source_file_v1",
+            "symbol": "f03_vm_policy_clear_source_file_v1"
+          },
+          {
+            "id": "PROVIDER:f03_vm_policy_insert_log_debug_v1",
+            "symbol": "f03_vm_policy_insert_log_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_vm_policy_insert_log_provider_v1",
+            "symbol": "f03_vm_policy_insert_log_provider_v1"
+          },
+          {
+            "id": "PROVIDER:f03_wait_c_dependencies",
+            "symbol": "f03_wait_c_dependencies"
+          },
+          {
+            "id": "PROVIDER:f03_wait_log_debug_v1",
+            "symbol": "f03_wait_log_debug_v1"
+          },
+          {
+            "id": "PROVIDER:f03_wait_state_debug",
+            "symbol": "f03_wait_state_debug"
+          },
+          {
+            "id": "PROVIDER:f03_wait_zombie_log_debug_v1",
+            "symbol": "f03_wait_zombie_log_debug_v1"
+          },
+          {
+            "id": "PROVIDER:interrupt_syscall",
+            "symbol": "interrupt_syscall"
+          },
+          {
+            "id": "PROVIDER:kds_list",
+            "symbol": "kds_list"
+          },
+          {
+            "id": "PROVIDER:linux_clock_gettime",
+            "symbol": "linux_clock_gettime"
+          },
+          {
+            "id": "PROVIDER:linux_printk",
+            "symbol": "linux_printk"
+          },
+          {
+            "id": "PROVIDER:linux_wait_event",
+            "symbol": "linux_wait_event"
+          },
+          {
+            "id": "PROVIDER:shmid_index",
+            "symbol": "shmid_index"
+          },
+          {
+            "id": "PROVIDER:sys_perf_event_open",
+            "symbol": "sys_perf_event_open"
+          },
+          {
+            "id": "PROVIDER:syscall_execveat_bridge",
+            "symbol": "syscall_execveat_bridge"
+          },
+          {
+            "id": "PROVIDER:syscall_name",
+            "symbol": "syscall_name"
+          },
+          {
+            "id": "PROVIDER:syscall_policy_forward_context_bridge",
+            "symbol": "syscall_policy_forward_context_bridge"
+          },
+          {
+            "id": "PROVIDER:syscall_util_indicate_clone_disabled_bridge",
+            "symbol": "syscall_util_indicate_clone_disabled_bridge"
+          },
+          {
+            "id": "PROVIDER:terminate",
+            "symbol": "terminate"
+          },
+          {
+            "id": "PROVIDER:terminate_mcexec",
+            "symbol": "terminate_mcexec"
+          },
+          {
+            "id": "PROVIDER:the_shm_info",
+            "symbol": "the_shm_info"
+          },
+          {
+            "id": "PROVIDER:the_shminfo",
+            "symbol": "the_shminfo"
+          },
+          {
+            "id": "PROVIDER:tod_data_lock",
+            "symbol": "tod_data_lock"
+          },
+          {
+            "id": "PROVIDER:uti_desc",
+            "symbol": "uti_desc"
+          },
+          {
+            "id": "PROVIDER:util_thread",
+            "symbol": "util_thread"
+          },
+          {
+            "id": "PROVIDER:vsyscall_page",
+            "symbol": "vsyscall_page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M15",
+      "title": "Complete Rust/assembly custom host modules and integration runtime",
+      "definition_of_done": "All project-owned runtime implementation in the supported delivered system outside M14 is Rust/reviewed assembly, including custom Linux modules, executors, libraries and installed tools. Account for actual selected/linked/deployed code and retain the functional baseline. Linux/third-party/generated boundaries require provenance, not relocation of project C.",
+      "architecture": "Supported x86_64 smp-x86 co-booted McKernel with the existing Rocky/Linux control plane. Other architectures/configurations require explicit scope and their applicable inventory and qualification; they are not implicitly qualified.",
+      "top_level_gate_weight": "1/12",
+      "gates": [
+        {
+          "id": "M15-F01",
+          "source": "host-kernel/native-rust/mcctrl_vm_write_compat.c",
+          "target": "mcctrl.ko",
+          "title": "MM compatibility wrappers",
+          "requirement": "Remove this project C object from actual selected Kbuild/staging only after equivalent Rust successors and matched module proof.",
+          "functional_subgoals": [
+            {
+              "id": "M15-F01-01",
+              "requirement": "Rust mmap write-lock semantics",
+              "functions": [
+                "mckernel_inherited_mmap_write_lock"
+              ]
+            },
+            {
+              "id": "M15-F01-02",
+              "requirement": "Rust mmap write-unlock semantics",
+              "functions": [
+                "mckernel_inherited_mmap_write_unlock"
+              ]
+            },
+            {
+              "id": "M15-F01-03",
+              "requirement": "Rust VMA start-write semantics",
+              "functions": [
+                "mckernel_inherited_vma_start_write"
+              ]
+            }
+          ],
+          "checklist_children": [
+            "M15-F01-mm-lock",
+            "M15-F01-mm-unlock",
+            "M15-F01-vma-write"
+          ]
+        },
+        {
+          "id": "M15-F02",
+          "source": "executer/user/mcexec.c",
+          "target": "mcexec",
+          "title": "Rust executor requirements",
+          "requirement": "No project-owned C body or callback from this selected target remains in the delivered runtime; preserve third-party ABI and matching native behavior.",
+          "functional_subgoals": [
+            {
+              "id": "M15-F02-01",
+              "requirement": "Remaining selected C bodies"
+            },
+            {
+              "id": "M15-F02-02",
+              "requirement": "Default Rust consumer and ABI"
+            },
+            {
+              "id": "M15-F02-03",
+              "requirement": "Actual artifact and functional behavior"
+            }
+          ],
+          "checklist_children": [
+            "M15-F02-selection",
+            "M15-F02-host-composition",
+            "M15-F02-libdir",
+            "M15-F02-complete-ABI-behavior",
+            "M15-F02-original-profile",
+            "M15-F02-deployed",
+            "M15-F02-native",
+            "M15-F02-ACCEPT"
+          ]
+        },
+        {
+          "id": "M15-F03",
+          "source": "executer/user/mcinspect_bfd_shim.c",
+          "target": "mcinspect",
+          "title": "Rust mcinspect diagnostic requirements",
+          "requirement": "No project-owned C body or callback from this selected target remains in the delivered runtime; preserve third-party ABI and matching native behavior.",
+          "functional_subgoals": [
+            {
+              "id": "M15-F03-01",
+              "requirement": "Rust BFD get_symtab_upper_bound adapter",
+              "functions": [
+                "mcinspect_bfd_get_symtab_upper_bound_bridge"
+              ]
+            },
+            {
+              "id": "M15-F03-02",
+              "requirement": "Rust BFD canonicalize_symtab adapter",
+              "functions": [
+                "mcinspect_bfd_canonicalize_symtab_bridge"
+              ]
+            }
+          ],
+          "checklist_children": [
+            "M15-F03-selection",
+            "M15-F03-HOST-link",
+            "M15-F03-ABI",
+            "M15-F03-behavior",
+            "M15-F03-preflight",
+            "M15-F03-original-default",
+            "M15-F03-deployed",
+            "M15-F03-ACCEPT"
+          ]
+        },
+        {
+          "id": "M15-F04",
+          "source": "executer/user/eclair_bfd_shim.c",
+          "target": "eclair",
+          "title": "Rust eclair diagnostic requirements",
+          "requirement": "No project-owned C body or callback from this selected target remains in the delivered runtime; preserve third-party ABI and matching native behavior.",
+          "functional_subgoals": [
+            {
+              "id": "M15-F04-01",
+              "requirement": "Rust BFD get_symtab_upper_bound adapter",
+              "functions": [
+                "eclair_bfd_get_symtab_upper_bound_bridge"
+              ]
+            },
+            {
+              "id": "M15-F04-02",
+              "requirement": "Rust BFD canonicalize_symtab adapter",
+              "functions": [
+                "eclair_bfd_canonicalize_symtab_bridge"
+              ]
+            }
+          ],
+          "checklist_children": [
+            "M15-F04-selection",
+            "M15-F04-HOST-link",
+            "M15-F04-ABI",
+            "M15-F04-behavior",
+            "M15-F04-preflight",
+            "M15-F04-original-default",
+            "M15-F04-deployed",
+            "M15-F04-ACCEPT"
+          ]
+        },
+        {
+          "id": "M15-F05",
+          "source": "ihk/linux/user/ihklib.c",
+          "target": "ihklib",
+          "title": "Rust IHK library requirements",
+          "requirement": "No project-owned C body or callback from this selected target remains in the delivered runtime; preserve third-party ABI and matching native behavior.",
+          "functional_subgoals": [
+            {
+              "id": "M15-F05-01",
+              "requirement": "Remaining selected C bodies"
+            },
+            {
+              "id": "M15-F05-02",
+              "requirement": "Default Rust consumer and ABI"
+            },
+            {
+              "id": "M15-F05-03",
+              "requirement": "Actual artifact and functional behavior"
+            }
+          ],
+          "checklist_children": [
+            "M15-F05-selection",
+            "M15-F05-HOST-producer",
+            "M15-F05-export-types",
+            "M15-F05-public-consumer",
+            "M15-F05-parser-boot",
+            "M15-F05-env",
+            "M15-F05-IKC-growth",
+            "M15-F05-directory-query",
+            "M15-F05-create-routing",
+            "M15-F05-balanced-ownership",
+            "M15-F05-dump-source",
+            "M15-F05-dump-behavior",
+            "M15-F05-changed-library",
+            "M15-F05-original-behavior",
+            "M15-F05-deployed-native",
+            "M15-F05-ACCEPT"
+          ]
+        },
+        {
+          "id": "M15-F06",
+          "source": "ihk/linux/user/ihkconfig.c",
+          "target": "ihkconfig",
+          "title": "Rust ihkconfig CLI requirements",
+          "requirement": "No project-owned C body or callback from this selected target remains in the delivered runtime; preserve third-party ABI and matching native behavior.",
+          "functional_subgoals": [
+            {
+              "id": "M15-F06-01",
+              "requirement": "Remaining selected C bodies"
+            },
+            {
+              "id": "M15-F06-02",
+              "requirement": "Default Rust consumer and ABI"
+            },
+            {
+              "id": "M15-F06-03",
+              "requirement": "Actual artifact and functional behavior"
+            }
+          ],
+          "checklist_children": [
+            "M15-F06-selection",
+            "M15-F06-HOST-link",
+            "M15-F06-preflight",
+            "M15-F06-focused",
+            "M15-F06-device-behavior",
+            "M15-F06-installed",
+            "M15-F06-native",
+            "M15-F06-ACCEPT",
+            "M15-F06-unknown-action-source",
+            "M15-F06-unknown-action-behavior",
+            "M15-F06-unknown-action-tool"
+          ]
+        },
+        {
+          "id": "M15-F07",
+          "source": "ihk/linux/user/ihkosctl.c",
+          "target": "ihkosctl",
+          "title": "Rust ihkosctl CLI requirements",
+          "requirement": "No project-owned C body or callback from this selected target remains in the delivered runtime; preserve third-party ABI and matching native behavior.",
+          "functional_subgoals": [
+            {
+              "id": "M15-F07-01",
+              "requirement": "Remaining selected C bodies"
+            },
+            {
+              "id": "M15-F07-02",
+              "requirement": "Default Rust consumer and ABI"
+            },
+            {
+              "id": "M15-F07-03",
+              "requirement": "Actual artifact and functional behavior"
+            }
+          ],
+          "checklist_children": [
+            "M15-F07-selection",
+            "M15-F07-HOST-link",
+            "M15-F07-preflight",
+            "M15-F07-focused",
+            "M15-F07-intr-source",
+            "M15-F07-intr-behavior",
+            "M15-F07-changed-tool",
+            "M15-F07-device-behavior",
+            "M15-F07-installed",
+            "M15-F07-native",
+            "M15-F07-ACCEPT",
+            "M15-F07-unknown-action-source",
+            "M15-F07-unknown-action-behavior",
+            "M15-F07-unknown-action-tool"
+          ]
+        },
+        {
+          "id": "M15-F08",
+          "source": "ihk/linux/user/ihkmond.c",
+          "target": "ihkmond",
+          "title": "Rust ihkmond supervisor requirements",
+          "requirement": "No project-owned C body or callback from this selected target remains in the delivered runtime; preserve third-party ABI and matching native behavior.",
+          "functional_subgoals": [
+            {
+              "id": "M15-F08-01",
+              "requirement": "Remaining selected C bodies"
+            },
+            {
+              "id": "M15-F08-02",
+              "requirement": "Default Rust consumer and ABI"
+            },
+            {
+              "id": "M15-F08-03",
+              "requirement": "Actual artifact and functional behavior"
+            }
+          ],
+          "checklist_children": [
+            "M15-F08-selection",
+            "M15-F08-HOST-link",
+            "M15-F08-help",
+            "M15-F08-idle-stops",
+            "M15-F08-partial-start",
+            "M15-F08-active-workers",
+            "M15-F08-active-monitor",
+            "M15-F08-installed-service",
+            "M15-F08-native",
+            "M15-F08-ACCEPT"
+          ]
+        },
+        {
+          "id": "M15-I01",
+          "title": "Complete delivered-runtime ownership manifest",
+          "requirement": "Reconcile selected target sources, included headers, installed programs, project-authored platform helpers, actual link maps and optional-product dispositions. Add any newly found owned runtime C; never hide it through a path/classification change.",
+          "checklist_children": [
+            "M15-I01-HOST-slices",
+            "M15-I01-complete-selected",
+            "M15-I01-complete-linked",
+            "M15-I01-deployed",
+            "M15-I01-ACCEPT"
+          ]
+        },
+        {
+          "id": "M15-I02",
+          "title": "All three Linux-loadable modules in Rust/assembly",
+          "requirement": "Use pinned CONFIG_RUST kernel/Kbuild; prove exact compiler inputs, module ABI/imports/modpost and generated-only C metadata, with no project C implementation object.",
+          "checklist_children": [
+            "M15-I02-bindings",
+            "M15-I02-module-ownership",
+            "M15-I02-ABI-modpost",
+            "M15-I02-matched-artifacts",
+            "M15-I02-ACCEPT"
+          ]
+        },
+        {
+          "id": "M15-I03",
+          "title": "Rust executors, libraries and installed tools",
+          "requirement": "Prove selected Rust artifacts, CLI/exported-library ABI, dynamic/static project dependency closure and source/toolchain reproducibility.",
+          "checklist_children": [
+            "M15-I03-selection",
+            "M15-I03-HOST-ABI-link",
+            "M15-I03-source-replay",
+            "M15-I03-original-reproducibility",
+            "M15-I03-complete-ABI",
+            "M15-I03-static-dynamic",
+            "M15-I03-ACCEPT"
+          ]
+        },
+        {
+          "id": "M15-I04",
+          "title": "Matching native applications, module and lifecycle proof",
+          "requirement": "Run affected paths with the exact supported module/image/tool cohort, including MM lock successors, load/unload, useful applications and resource restoration. No new broad exposure quota is imposed.",
+          "checklist_children": [
+            "M15-I04-native-admission",
+            "M15-I04-cohort",
+            "M15-I04-applications",
+            "M15-I04-module-MM",
+            "M15-I04-restoration",
+            "M15-I04-acceptance",
+            "M15-I04-ACCEPT"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "M15-F01-mm-lock",
+          "parent": "M15-F01",
+          "condition": "Qualify mckernel_inherited_mmap_write_lock in Rust/reviewed assembly against the supported Linux configuration, including enabled tracing/static-key behavior, sequence-count and memory-barrier semantics; prove selected module ownership and matching successful native MM-consumer behavior."
+        },
+        {
+          "id": "M15-F01-mm-unlock",
+          "parent": "M15-F01",
+          "condition": "Qualify mckernel_inherited_mmap_write_unlock in Rust/reviewed assembly against the supported Linux configuration, including enabled tracing/static-key behavior, sequence-count and memory-barrier semantics; prove selected module ownership and matching native release/RAII cleanup behavior."
+        },
+        {
+          "id": "M15-F01-vma-write",
+          "parent": "M15-F01",
+          "condition": "Qualify mckernel_inherited_vma_start_write in Rust/reviewed assembly against the supported Linux configuration, including enabled per-VMA locking, tracing/static-key behavior and sequence-count/barrier semantics; prove selected module ownership and matching successful adopted-VMA behavior."
+        },
+        {
+          "id": "M15-F02-selection",
+          "parent": "M15-F02",
+          "condition": "The supported x86_64 build recipe must select the complete Rust executor and remove mcexec.c from selected runtime implementation sources."
+        },
+        {
+          "id": "M15-F02-host-composition",
+          "parent": "M15-F02",
+          "condition": "Identify the actual HOST executor artifact and genuine providers and demonstrate their correct composition. This component check does not establish complete installed or native qualification."
+        },
+        {
+          "id": "M15-F02-libdir",
+          "parent": "M15-F02",
+          "condition": "Verify C/Rust libdir EOF, error and newline behavior and real RPATH/RUNPATH cases, including spaces, with the required text, error and output preservation."
+        },
+        {
+          "id": "M15-F02-complete-ABI-behavior",
+          "parent": "M15-F02",
+          "condition": "Derive the complete supported executor entry/provider/behavior obligations from the existing implementation, public contracts and selected build; map every obligation to matching passing source/artifact/behavior evidence and resolve every unknown. Derive this inventory from the implementation and its contracts; an externally authored inventory is not required."
+        },
+        {
+          "id": "M15-F02-original-profile",
+          "parent": "M15-F02",
+          "condition": "Reconstruct and bind the supported source/configuration/toolchain/transitive-SDK identities from the existing pinned recipes, then demonstrate matching executor qualification under that profile."
+        },
+        {
+          "id": "M15-F02-deployed",
+          "parent": "M15-F02",
+          "condition": "Actual installed executor identity and every static/dynamic project provider are joined to the reviewed supported build and deployment; no unresolved provider remains."
+        },
+        {
+          "id": "M15-F02-native",
+          "parent": "M15-F02",
+          "condition": "Derive the required supported application/offload/process/lifecycle scenarios and entrypoints; demonstrate matching native results and observed cleanup/resource restoration."
+        },
+        {
+          "id": "M15-F03-selection",
+          "parent": "M15-F03",
+          "condition": "Qualified generated recipes select existing Rust BFD adapters and full mcinspect Rust tool implementation."
+        },
+        {
+          "id": "M15-F03-HOST-link",
+          "parent": "M15-F03",
+          "condition": "Compile and link the complete mcinspect Rust object with genuine BFD, bundled libdwarf and libelf providers; bind the exact provider and supported-profile identities."
+        },
+        {
+          "id": "M15-F03-ABI",
+          "parent": "M15-F03",
+          "condition": "Bind consumed BFD symbol/section offsets, widths, alignments and C types with typed witnesses and verify all required callback ABI cases."
+        },
+        {
+          "id": "M15-F03-behavior",
+          "parent": "M15-F03",
+          "condition": "Eight repeated real DWARF queries across two compilation units, missing-type then successful retry and actual BFD symbol addresses agree."
+        },
+        {
+          "id": "M15-F03-preflight",
+          "parent": "M15-F03",
+          "condition": "Actual mcinspect help and applicable missing-input/no-action preflight cases must produce the required statuses and output before device access."
+        },
+        {
+          "id": "M15-F03-original-default",
+          "parent": "M15-F03",
+          "condition": "Bind mcinspect to its complete supported/default source/profile/toolchain/transitive-provider identities from the actual build recipes and demonstrate matching complete-tool qualification."
+        },
+        {
+          "id": "M15-F03-deployed",
+          "parent": "M15-F03",
+          "condition": "Installed mcinspect artifact/providers match the admitted image/runtime, and every required source-derived runtime-consumer obligation has matching passing evidence."
+        },
+        {
+          "id": "M15-F04-selection",
+          "parent": "M15-F04",
+          "condition": "Qualified generated recipes select existing Rust BFD adapters and full eclair Rust tool implementation."
+        },
+        {
+          "id": "M15-F04-HOST-link",
+          "parent": "M15-F04",
+          "condition": "Compile and link the complete eclair Rust object with genuine BFD, bundled libdwarf and libelf providers; bind the exact provider and supported-profile identities."
+        },
+        {
+          "id": "M15-F04-ABI",
+          "parent": "M15-F04",
+          "condition": "Bind consumed BFD symbol/section offsets, widths, alignments and C types with typed witnesses and verify all required callback ABI cases."
+        },
+        {
+          "id": "M15-F04-behavior",
+          "parent": "M15-F04",
+          "condition": "Actual BFD symbol addresses agree; real BFD-written two-chunk dump boundary reads succeed and unmapped addresses reject."
+        },
+        {
+          "id": "M15-F04-preflight",
+          "parent": "M15-F04",
+          "condition": "Actual eclair help and applicable missing-input/no-action preflight cases must produce the required statuses and output before device access."
+        },
+        {
+          "id": "M15-F04-original-default",
+          "parent": "M15-F04",
+          "condition": "Bind eclair to its complete supported/default source/profile/toolchain/transitive-provider identities from the actual build recipes and demonstrate matching complete-tool qualification."
+        },
+        {
+          "id": "M15-F04-deployed",
+          "parent": "M15-F04",
+          "condition": "Installed eclair artifact/providers match the admitted image/runtime, and every required source-derived runtime-consumer obligation has matching passing evidence."
+        },
+        {
+          "id": "M15-F05-selection",
+          "parent": "M15-F05",
+          "condition": "Actual generated CMake rules must select the Rust whole70 runtime objects without project C runtime origins in the selected HOST library scope."
+        },
+        {
+          "id": "M15-F05-HOST-producer",
+          "parent": "M15-F05",
+          "condition": "Build the genuine balanced-memory library producer and SONAME link, verifying all 19 declared source origins, the seven strict diagnostic checks, all 70 function and six data roots, their widths and SONAME. This producer check does not replace changed-source or deployed/native qualification."
+        },
+        {
+          "id": "M15-F05-export-types",
+          "parent": "M15-F05",
+          "condition": "Selected C-header/Rust guards must verify all 70 function and six data types and the five helper layouts/20 fields against the actual source, headers and supported profile."
+        },
+        {
+          "id": "M15-F05-public-consumer",
+          "parent": "M15-F05",
+          "condition": "Genuine linked C consumers must identify the actual library provider and satisfy the required typed bindings, 126 pre-access error cases and five logging cases without device dispatch."
+        },
+        {
+          "id": "M15-F05-parser-boot",
+          "parent": "M15-F05",
+          "condition": "Parser/formatting and boot-loop cases must preserve exact expected strings/results, terminal-stop behavior, timeout/error behavior and descriptor cleanup."
+        },
+        {
+          "id": "M15-F05-env",
+          "parent": "M15-F05",
+          "condition": "Verify parser/environment allocation and the six public-consumer ownership cases, including required output publication, live borrows and allocation reclamation."
+        },
+        {
+          "id": "M15-F05-IKC-growth",
+          "parent": "M15-F05",
+          "condition": "IKC scratch-allocation failures must return NULL and the real caller must reject failure; formatter growth must preserve successful strings and release helper-owned text on realloc failure."
+        },
+        {
+          "id": "M15-F05-directory-query",
+          "parent": "M15-F05",
+          "condition": "Directory read-error, memory-query conversion-error and reader-cleanup cases must preserve their failures and release all owned allocations and handles."
+        },
+        {
+          "id": "M15-F05-create-routing",
+          "parent": "M15-F05",
+          "condition": "Creation must distinguish the creating device from the created OS, skip per-OS callbacks after incomplete or failed lists and preserve complete-list rollback order."
+        },
+        {
+          "id": "M15-F05-balanced-ownership",
+          "parent": "M15-F05",
+          "condition": "The 28 ownership-error cases must keep original balanced-memory request owners live through their last borrow, leave no candidate allocations live, reset before rollback, preserve exact results and close each real HOST descriptor once."
+        },
+        {
+          "id": "M15-F05-dump-source",
+          "parent": "M15-F05",
+          "condition": "Review the paired root-parent dump path selection while preserving path restoration, error and cleanup ordering."
+        },
+        {
+          "id": "M15-F05-dump-behavior",
+          "parent": "M15-F05",
+          "condition": "Verify /dumpfile parent selection, restoration and results for the C/Rust baseline/candidate cases using initialized zero chunks and a local bfd_fopen stop. Distinguish the actual C-prefix/output-tail and Rust-finish test scopes from complete native dump behavior."
+        },
+        {
+          "id": "M15-F05-changed-library",
+          "parent": "M15-F05",
+          "condition": "Build and link the changed dump source into the actual libihk/archive; satisfy the ABI, source-origin, seven strict diagnostic and 70-function/six-data-root checks, reconcile command completion and identify the exact outputs."
+        },
+        {
+          "id": "M15-F05-original-behavior",
+          "parent": "M15-F05",
+          "condition": "Derive every required supported public-function/backend obligation from the actual public headers, selected source and callers and demonstrate matching results for every obligation. Include runtime key0 balanced full-success/arithmetic behavior and zero-node/zero-compensation conditions; ownership-error cases alone do not establish these regions. Focused tests satisfy only their tested scopes."
+        },
+        {
+          "id": "M15-F05-deployed-native",
+          "parent": "M15-F05",
+          "condition": "The installed library, public ABI and dependency identities must match the supported cohort, and every required resource-restoring native scenario must pass with explicit scenario and operation bindings."
+        },
+        {
+          "id": "M15-F06-selection",
+          "parent": "M15-F06",
+          "condition": "Actual generated CMake recipe selects Rust ihkconfig and tracks its qualified compiler binding."
+        },
+        {
+          "id": "M15-F06-HOST-link",
+          "parent": "M15-F06",
+          "condition": "The complete Rust ihkconfig HOST object and link must resolve the actual libihk/import providers and trusted loader bindings for the exact artifacts."
+        },
+        {
+          "id": "M15-F06-preflight",
+          "parent": "M15-F06",
+          "condition": "Actual matched ihkconfig main argument/selector/usage preflight cases return expected statuses/stdout/stderr before device/backend dispatch."
+        },
+        {
+          "id": "M15-F06-focused",
+          "parent": "M15-F06",
+          "condition": "ihkconfig query-prerequisite and parsing cases must preserve expected errors, payload formatting and cleanup; identify the precise local-provider test scope."
+        },
+        {
+          "id": "M15-F06-device-behavior",
+          "parent": "M15-F06",
+          "condition": "Derive the complete required supported/default ihkconfig real-device command behavior obligations from its selected source and public contracts, then qualify every required observation using exact admitted provider/operation bindings."
+        },
+        {
+          "id": "M15-F06-installed",
+          "parent": "M15-F06",
+          "condition": "Installed ihkconfig, actual library/imports and static/dynamic providers match exact supported source/toolchain and coherent admitted cohort."
+        },
+        {
+          "id": "M15-F06-native",
+          "parent": "M15-F06",
+          "condition": "Original required ihkconfig native command/error/resource-restoring lifecycle scenario inventory has matching passing admitted results and restored ownership."
+        },
+        {
+          "id": "M15-F07-selection",
+          "parent": "M15-F07",
+          "condition": "Actual generated CMake recipe selects Rust ihkosctl and tracks its qualified compiler binding."
+        },
+        {
+          "id": "M15-F07-HOST-link",
+          "parent": "M15-F07",
+          "condition": "The complete Rust ihkosctl HOST object and link must resolve the actual libihk/import providers and trusted loader bindings for the exact artifacts."
+        },
+        {
+          "id": "M15-F07-preflight",
+          "parent": "M15-F07",
+          "condition": "Actual matched ihkosctl main argument/selector/usage preflight cases return expected statuses/stdout/stderr before device/backend dispatch."
+        },
+        {
+          "id": "M15-F07-focused",
+          "parent": "M15-F07",
+          "condition": "ihkosctl query-prerequisite and parsing cases must preserve expected errors, payload formatting and cleanup; identify the precise local-provider test scope."
+        },
+        {
+          "id": "M15-F07-intr-source",
+          "parent": "M15-F07",
+          "condition": "Review that the paired C/Rust intr route returns its captured ioctl result while preserving the promoted-int scalar, stderr and main descriptor-close ordering."
+        },
+        {
+          "id": "M15-F07-intr-behavior",
+          "parent": "M15-F07",
+          "condition": "Verify the six C/Rust main-function vectors: raw 0/-1 results, exact stderr, promoted-int scalars 0xf1/0xf2/0x2f3 and request 0x122a00, with exactly one local owned-descriptor close. This function-level check does not establish the installed program/CRT exit behavior."
+        },
+        {
+          "id": "M15-F07-changed-tool",
+          "parent": "M15-F07",
+          "condition": "Compile and link the changed Rust ihkosctl with the matching changed libihk and genuine HOST imports; identify the exact artifacts/providers and reconcile all command completion."
+        },
+        {
+          "id": "M15-F07-device-behavior",
+          "parent": "M15-F07",
+          "condition": "Derive the complete required supported/default ihkosctl real-device command behavior obligations from its selected source and public contracts, then qualify every required observation using exact admitted provider/operation bindings."
+        },
+        {
+          "id": "M15-F07-installed",
+          "parent": "M15-F07",
+          "condition": "Installed ihkosctl, actual library/imports and static/dynamic providers match exact supported source/toolchain and coherent admitted cohort."
+        },
+        {
+          "id": "M15-F07-native",
+          "parent": "M15-F07",
+          "condition": "Original required ihkosctl native command/error/resource-restoring lifecycle scenario inventory has matching passing admitted results and restored ownership."
+        },
+        {
+          "id": "M15-F08-selection",
+          "parent": "M15-F08",
+          "condition": "Actual qualified CMake supervisor recipe selects Rust implementation and tracks the selected compiler."
+        },
+        {
+          "id": "M15-F08-HOST-link",
+          "parent": "M15-F08",
+          "condition": "Compile and link the complete supervisor Rust object with the actual library and genuine libc, thread and udev providers."
+        },
+        {
+          "id": "M15-F08-help",
+          "parent": "M15-F08",
+          "condition": "Actual help forms must exit successfully before daemon startup; interval and argument cases must preserve their required status and output."
+        },
+        {
+          "id": "M15-F08-idle-stops",
+          "parent": "M15-F08",
+          "condition": "The Rust idle, waiting-kmsg, waiting-monitor and both-worker HOST stop cases must return Ok, restore descriptor counts and join all workers."
+        },
+        {
+          "id": "M15-F08-partial-start",
+          "parent": "M15-F08",
+          "condition": "Second-worker eventfd and pthread-create failure cases must return Err255, join any started worker and restore exact fd, task and signal state."
+        },
+        {
+          "id": "M15-F08-active-workers",
+          "parent": "M15-F08",
+          "condition": "Verify two active-worker generations with six reads, two releases and four exact lines, removing the original registrations before rearm. A partial second REGISTER failure must return -22, close endpoints before one release attempt and restore fd/task sets."
+        },
+        {
+          "id": "M15-F08-active-monitor",
+          "parent": "M15-F08",
+          "condition": "Normal and EIO monitor cases must each observe two real interval-1 ticks and genuine mapped-file stat behavior, treat the specified EIO as nonfatal, restore exact fd/task state and join all waits."
+        },
+        {
+          "id": "M15-F08-installed-service",
+          "parent": "M15-F08",
+          "condition": "Derive required daemon/service/udev and real IHK event/kmsg/hung-up behavior obligations from the selected supervisor and its actual contracts, bind the installed artifacts/providers and admitted operations, and demonstrate matching behavior/cleanup evidence for every required scenario."
+        },
+        {
+          "id": "M15-F08-native",
+          "parent": "M15-F08",
+          "condition": "Original matching active-monitor startup/stop/error/native lifecycle inventory is satisfied with actual admitted devices/providers and measured resource restoration."
+        },
+        {
+          "id": "M15-I01-HOST-slices",
+          "parent": "M15-I01",
+          "condition": "Identify selected and linked Rust ownership for each HOST userspace library/tool slice using actual recipes, exported symbols and providers. Slice qualification does not establish complete deployed-runtime ownership."
+        },
+        {
+          "id": "M15-I01-complete-selected",
+          "parent": "M15-I01",
+          "condition": "A source/config/artifact-bound manifest accounts for all emitted supported project runtime implementations including headers/macros/callbacks, resolves unknown owners and classifies legitimate Linux/third-party/generated code."
+        },
+        {
+          "id": "M15-I01-complete-linked",
+          "parent": "M15-I01",
+          "condition": "Actual link/provider manifests account for every required project runtime definition/import and dependency, resolve duplicates/unknown providers and join identities to the selected-source manifest."
+        },
+        {
+          "id": "M15-I01-deployed",
+          "parent": "M15-I01",
+          "condition": "Every delivered installed runtime artifact/provider is joined to its reviewed selected/linked identities; a complete original I01 review accepts that manifest."
+        },
+        {
+          "id": "M15-I02-bindings",
+          "parent": "M15-I02",
+          "condition": "Identify ihk.ko, ihk-smp-x86_64.ko and mcctrl.ko from actual Kbuild/staging selection and bind each delivered artifact to its exact source/kernel/Kbuild/config/toolchain provenance. Names and selected source ownership are engineering facts; actual matching build/artifact qualification remains required."
+        },
+        {
+          "id": "M15-I02-module-ownership",
+          "parent": "M15-I02",
+          "condition": "Actual delivered-module ownership maps demonstrate Rust/reviewed assembly for project implementations in all three named artifacts while classifying allowed Linux/third-party/generated code."
+        },
+        {
+          "id": "M15-I02-ABI-modpost",
+          "parent": "M15-I02",
+          "condition": "Derive every required exact-kernel ABI/import/modpost/generated-metadata obligation from actual Kbuild/module contracts and demonstrate passing results for the same three exact artifact identities."
+        },
+        {
+          "id": "M15-I02-matched-artifacts",
+          "parent": "M15-I02",
+          "condition": "The three delivered Linux-loadable artifacts match the reviewed kernel/image/runtime cohort and original I02 review accepts them. Derive their names/selection from Kbuild; do not substitute an old differently sourced artifact."
+        },
+        {
+          "id": "M15-I03-selection",
+          "parent": "M15-I03",
+          "condition": "The supported-profile build recipes must select Rust executors, libraries and tools with their required selection guards."
+        },
+        {
+          "id": "M15-I03-HOST-ABI-link",
+          "parent": "M15-I03",
+          "condition": "Genuine HOST library/tool ABI and link checks must bind exact symbols, types, imports and provider identities; state each component check scope."
+        },
+        {
+          "id": "M15-I03-source-replay",
+          "parent": "M15-I03",
+          "condition": "Reproduce the applicable committed IHK source and bind the exact Git source, manifest and source bundle to the built userspace artifacts; account for balanced-memory, dump and CLI source changes in the matching source set."
+        },
+        {
+          "id": "M15-I03-original-reproducibility",
+          "parent": "M15-I03",
+          "condition": "Reconstruct and bind all original supported source/configuration/compiler/SDK/transitive-provider identities using the existing recipes, acquire genuinely absent artifacts where permitted, and demonstrate matching reproducibility. Escalate only an exact unavailable artifact/access requirement with evidence."
+        },
+        {
+          "id": "M15-I03-complete-ABI",
+          "parent": "M15-I03",
+          "condition": "Derive the complete delivered userspace public ABI/provider obligations from installed headers, selected symbols/callers and actual build definitions; join every obligation to exact passing supported-profile artifact/header/provider evidence. Reuse matching typed/export/layout/link proof and qualify specific unmatched contracts; no externally authored inventory is required."
+        },
+        {
+          "id": "M15-I03-static-dynamic",
+          "parent": "M15-I03",
+          "condition": "Actual complete installed static/dynamic dependency manifests resolve every project provider to its legitimate owner and exact admitted artifact/source/toolchain identities; original I03 review accepts closure."
+        },
+        {
+          "id": "M15-I04-native-admission",
+          "parent": "M15-I04",
+          "condition": "Verify actual current native execution authorization, source visibility, resource availability and operation ownership before running the supported cohort. Do not infer resource release from missing observations."
+        },
+        {
+          "id": "M15-I04-cohort",
+          "parent": "M15-I04",
+          "condition": "Exact admitted compute image, three modules, executor, library and installed tool identities are recorded as one coherent supported cohort."
+        },
+        {
+          "id": "M15-I04-applications",
+          "parent": "M15-I04",
+          "condition": "Derive the original useful-application scenarios and required observations from existing supported system contracts, then satisfy each with matching admitted cohort results; no new application quota is invented."
+        },
+        {
+          "id": "M15-I04-module-MM",
+          "parent": "M15-I04",
+          "condition": "Derive required load/unload and MM lifecycle obligations from actual supported module/consumer contracts, then satisfy every required behavior and ordering observation on the matching admitted cohort."
+        },
+        {
+          "id": "M15-I04-restoration",
+          "parent": "M15-I04",
+          "condition": "Derive required shutdown/error/restoring-lifecycle obligations from the actual supported sources and contracts, then demonstrate native before/after ownership restoration with all owned operations/waits reconciled."
+        },
+        {
+          "id": "M15-I04-acceptance",
+          "parent": "M15-I04",
+          "condition": "Accept M14 first. Demonstrate every applicable M15 file and integration obligation and explicitly review and record final M15 integration acceptance."
+        },
+        {
+          "id": "M15-F02-ACCEPT",
+          "parent": "M15-F02",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-F03-ACCEPT",
+          "parent": "M15-F03",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-F04-ACCEPT",
+          "parent": "M15-F04",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-F05-ACCEPT",
+          "parent": "M15-F05",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-F06-ACCEPT",
+          "parent": "M15-F06",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-F07-ACCEPT",
+          "parent": "M15-F07",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-F08-ACCEPT",
+          "parent": "M15-F08",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-I01-ACCEPT",
+          "parent": "M15-I01",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-I02-ACCEPT",
+          "parent": "M15-I02",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-I03-ACCEPT",
+          "parent": "M15-I03",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-I04-ACCEPT",
+          "parent": "M15-I04",
+          "condition": "Every applicable original child condition is demonstrated on the required matching supported cohort and the original gate is explicitly accepted. M15 final acceptance follows M14."
+        },
+        {
+          "id": "M15-F06-unknown-action-source",
+          "parent": "M15-F06",
+          "condition": "The actual selected C/Rust ihkconfig unknown-action route returns1 after unchanged exact diagnostics/usage and once-close; recognized dispatch, invalid arguments and existing intr result remain unchanged. Integrate the checked paired source."
+        },
+        {
+          "id": "M15-F06-unknown-action-behavior",
+          "parent": "M15-F06",
+          "condition": "Four defined ihkconfig cases (C/Rust baseline/candidate) with selector0/qurey pass exact stderr/usage and raw0baseline/1candidate, zero ioctl calls and genuine anonymousFD once-close/EBADF. Required object alias gates pass before links/runtime; no actual /dev or CRT exit claim."
+        },
+        {
+          "id": "M15-F06-unknown-action-tool",
+          "parent": "M15-F06",
+          "condition": "The actual Rust ihkconfig producer compiles the changed selected source and links to the unchanged matching genuine libihk under its actual config/providers; exact object/tool result and known joins are captured. No deployed/native or device execution claim."
+        },
+        {
+          "id": "M15-F07-unknown-action-source",
+          "parent": "M15-F07",
+          "condition": "The actual selected C/Rust ihkosctl unknown-action route returns1 after unchanged exact diagnostics/usage and once-close; recognized dispatch, invalid arguments and existing intr result remain unchanged. Integrate the checked paired source."
+        },
+        {
+          "id": "M15-F07-unknown-action-behavior",
+          "parent": "M15-F07",
+          "condition": "Four defined ihkosctl cases (C/Rust baseline/candidate) with selector0/qurey pass exact stderr/usage and raw0baseline/1candidate, zero ioctl calls and genuine anonymousFD once-close/EBADF. Required object alias gates pass before links/runtime; no actual /dev or CRT exit claim."
+        },
+        {
+          "id": "M15-F07-unknown-action-tool",
+          "parent": "M15-F07",
+          "condition": "The actual Rust ihkosctl producer compiles the changed selected source and links to the unchanged matching genuine libihk under its actual config/providers; exact object/tool result and known joins are captured. No deployed/native or device execution claim."
+        }
+      ],
+      "supported_profile": {
+        "BUILD_TARGET": "smp-x86",
+        "Rust_user_tools": "ON",
+        "QLMPI": "OFF",
+        "UTI": "OFF",
+        "Linux_module_requirement": "Use the pinned Rust-enabled supported kernel/Kbuild and exact source/configuration/compiler/module ABI. The Linux baseline itself may remain C."
+      },
+      "boundary": {
+        "in_scope": [
+          "custom IHK/SMP/mcctrl Linux-loadable modules and transitive project callbacks",
+          "mcexec and project libraries/CLI/diagnostic/monitoring tools",
+          "project-owned installed runtime shell/expect programs",
+          "project-specific runtime helpers even if staged inside Rocky source/build trees"
+        ],
+        "separately_classified": [
+          "Rocky/Linux baseline APIs and legitimate generic platform support",
+          "unmodified third-party libc/BFD/libdwarf/toolchain code",
+          "generated Linux module metadata with no authored project runtime body",
+          "Python campaign/build/test orchestration and test fixtures",
+          "inactive retained C reference/fallback sources"
+        ],
+        "optional_products": "Crash extension, QLMPI/UTI and unsupported configurations need explicit delivery/scope dispositions; disabled is not converted. Final manifest cannot silently omit a delivered optional component.",
+        "working_C_policy": "Keep working C until an equivalent qualified Rust successor exists. Earlier host compatibility exceptions preserve behavior during migration and do not complete M15.",
+        "Linux_control_plane_C": "Rocky/Linux-owned control-plane code may remain C; project-owned custom runtime is covered by M14/M15."
+      },
+      "mm_wrapper_requirements": "For the supported Linux configuration, preserve mmap lock/unlock and VMA start-write behavior, including CONFIG_PER_VMA_LOCK, enabled tracing/static-key/jump-label behavior, sequence counts, WRITE_ONCE/access rules and memory barriers. Raw down_write/up_write alone does not establish equivalence. Require matching successful adopted-VMA and release/RAII behavior.",
+      "runtime_programs": [
+        {
+          "id": "M15-P01",
+          "source": "scripts/mcreboot-smp.sh.in",
+          "requirement": "Identify the installed role and qualify a Rust/reviewed-assembly implementation preserving command, exit, diagnostics, privilege, lifecycle and cleanup behavior."
+        },
+        {
+          "id": "M15-P02",
+          "source": "scripts/mcstop+release-smp.sh.in",
+          "requirement": "Identify the installed role and qualify a Rust/reviewed-assembly implementation preserving command, exit, diagnostics, privilege, lifecycle and cleanup behavior."
+        },
+        {
+          "id": "M15-P03",
+          "source": "scripts/eclair-dump-backtrace.exp.in",
+          "requirement": "Identify the installed role and qualify a Rust/reviewed-assembly implementation preserving command, exit, diagnostics, privilege, lifecycle and cleanup behavior."
+        },
+        {
+          "id": "M15-P04",
+          "source": "executer/user/vmcore2mckdump.in",
+          "requirement": "Identify the installed role and qualify a Rust/reviewed-assembly implementation preserving command, exit, diagnostics, privilege, lifecycle and cleanup behavior."
+        },
+        {
+          "id": "M15-P05",
+          "source": "executer/user/mcps.in",
+          "requirement": "Identify the installed role and qualify a Rust/reviewed-assembly implementation preserving command, exit, diagnostics, privilege, lifecycle and cleanup behavior."
+        }
+      ],
+      "conditional_targets": [
+        {
+          "target": "mckernel.so crash extension",
+          "c": [
+            "tools/crash/mckernel.c"
+          ],
+          "rust": [
+            "tools/crash/rust/mckernel_crash_helpers.rs"
+          ]
+        },
+        {
+          "targets": [
+            "qlmpi",
+            "qlfort",
+            "ql_server",
+            "ql_talker",
+            "ql_mpiexec_start",
+            "ql_mpiexec_finalize"
+          ]
+        },
+        {
+          "targets": [
+            "mck_syscall_intercept",
+            "libuti",
+            "syscall_intercept_shared"
+          ]
+        },
+        {
+          "target": "mcstat_runtest"
+        },
+        {
+          "sources": [
+            "scripts/tests/**/*.rs",
+            "test",
+            "ihk/test"
+          ]
+        }
+      ],
+      "module_bindings": [
+        {
+          "id": "MODULE:ihk.ko:inputs",
+          "module": "ihk.ko",
+          "condition": "Exact supported kernel/Kbuild/config/toolchain/source-custody and generated metadata are bound for this module."
+        },
+        {
+          "id": "MODULE:ihk.ko:ownership",
+          "module": "ihk.ko",
+          "condition": "Every selected/emitted project implementation in the module is Rust or reviewed assembly with unique ownership; Linux/legitimate third-party/generated code is classified explicitly."
+        },
+        {
+          "id": "MODULE:ihk.ko:build-ABI",
+          "module": "ihk.ko",
+          "condition": "Real pinned Kbuild builds the module; required imports, ABI, Module.symvers/modpost and generated-metadata checks pass with matching genuine providers."
+        },
+        {
+          "id": "MODULE:ihk.ko:delivered",
+          "module": "ihk.ko",
+          "condition": "The built and delivered module identity joins the same supported image/runtime cohort and original module qualification evidence."
+        },
+        {
+          "id": "MODULE:ihk-smp-x86_64.ko:inputs",
+          "module": "ihk-smp-x86_64.ko",
+          "condition": "Exact supported kernel/Kbuild/config/toolchain/source-custody and generated metadata are bound for this module."
+        },
+        {
+          "id": "MODULE:ihk-smp-x86_64.ko:ownership",
+          "module": "ihk-smp-x86_64.ko",
+          "condition": "Every selected/emitted project implementation in the module is Rust or reviewed assembly with unique ownership; Linux/legitimate third-party/generated code is classified explicitly."
+        },
+        {
+          "id": "MODULE:ihk-smp-x86_64.ko:build-ABI",
+          "module": "ihk-smp-x86_64.ko",
+          "condition": "Real pinned Kbuild builds the module; required imports, ABI, Module.symvers/modpost and generated-metadata checks pass with matching genuine providers."
+        },
+        {
+          "id": "MODULE:ihk-smp-x86_64.ko:delivered",
+          "module": "ihk-smp-x86_64.ko",
+          "condition": "The built and delivered module identity joins the same supported image/runtime cohort and original module qualification evidence."
+        },
+        {
+          "id": "MODULE:mcctrl.ko:inputs",
+          "module": "mcctrl.ko",
+          "condition": "Exact supported kernel/Kbuild/config/toolchain/source-custody and generated metadata are bound for this module."
+        },
+        {
+          "id": "MODULE:mcctrl.ko:ownership",
+          "module": "mcctrl.ko",
+          "condition": "Every selected/emitted project implementation in the module is Rust or reviewed assembly with unique ownership; Linux/legitimate third-party/generated code is classified explicitly."
+        },
+        {
+          "id": "MODULE:mcctrl.ko:build-ABI",
+          "module": "mcctrl.ko",
+          "condition": "Real pinned Kbuild builds the module; required imports, ABI, Module.symvers/modpost and generated-metadata checks pass with matching genuine providers."
+        },
+        {
+          "id": "MODULE:mcctrl.ko:delivered",
+          "module": "mcctrl.ko",
+          "condition": "The built and delivered module identity joins the same supported image/runtime cohort and original module qualification evidence."
+        }
+      ],
+      "library_roots": {
+        "requirement": "Each listed function/data root must have the required selected-header ABI/type/layout, genuine Rust implementation/provider, supported behavior or data lifetime, linked visibility and matching delivered qualification. These decompose the library/dependency gates without adding acceptance weight or an API-count quota.",
+        "declarations": [
+          "ihk/linux/include/ihk/ihklib.h",
+          "ihk/linux/user/rust/whole70/public_export_signatures.rs",
+          "ihk/linux/user/rust/whole70/private_export_signatures.rs"
+        ],
+        "entries": [
+          {
+            "id": "LIBIHK:__argc",
+            "name": "__argc",
+            "kind": "data"
+          },
+          {
+            "id": "LIBIHK:__argv",
+            "name": "__argv",
+            "kind": "data"
+          },
+          {
+            "id": "LIBIHK:_ihk_os_assign_cpu_str",
+            "name": "_ihk_os_assign_cpu_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:_ihk_os_set_ikc_map_str",
+            "name": "_ihk_os_set_ikc_map_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:_ihk_reserve_cpu_str",
+            "name": "_ihk_reserve_cpu_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:_ihk_reserve_mem_str",
+            "name": "_ihk_reserve_mem_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:cpu_req2str",
+            "name": "cpu_req2str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:cpu_str2count",
+            "name": "cpu_str2count",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:cpu_str2req",
+            "name": "cpu_str2req",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:dump_reserve_mem_conf",
+            "name": "dump_reserve_mem_conf",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_create_os",
+            "name": "ihk_create_os",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_create_os_str",
+            "name": "ihk_create_os_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_destroy_os",
+            "name": "ihk_destroy_os",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_get_num_os_instances",
+            "name": "ihk_get_num_os_instances",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_get_num_reserved_cpus",
+            "name": "ihk_get_num_reserved_cpus",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_get_num_reserved_mem_chunks",
+            "name": "ihk_get_num_reserved_mem_chunks",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_get_os_instances",
+            "name": "ihk_get_os_instances",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_assign_cpu",
+            "name": "ihk_os_assign_cpu",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_assign_cpu_str",
+            "name": "ihk_os_assign_cpu_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_assign_mem",
+            "name": "ihk_os_assign_mem",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_boot",
+            "name": "ihk_os_boot",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_clear_kmsg",
+            "name": "ihk_os_clear_kmsg",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_freeze",
+            "name": "ihk_os_freeze",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_get_eventfd",
+            "name": "ihk_os_get_eventfd",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_get_ikc_map",
+            "name": "ihk_os_get_ikc_map",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_get_kmsg_size",
+            "name": "ihk_os_get_kmsg_size",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_get_num_assigned_cpus",
+            "name": "ihk_os_get_num_assigned_cpus",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_get_num_assigned_mem_chunks",
+            "name": "ihk_os_get_num_assigned_mem_chunks",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_get_num_numa_nodes",
+            "name": "ihk_os_get_num_numa_nodes",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_get_num_pagesizes",
+            "name": "ihk_os_get_num_pagesizes",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_get_pagesizes",
+            "name": "ihk_os_get_pagesizes",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_get_status",
+            "name": "ihk_os_get_status",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_getperfevent",
+            "name": "ihk_os_getperfevent",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_getrusage",
+            "name": "ihk_os_getrusage",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_kargs",
+            "name": "ihk_os_kargs",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_kargs_str",
+            "name": "ihk_os_kargs_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_kmsg",
+            "name": "ihk_os_kmsg",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_load",
+            "name": "ihk_os_load",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_makedumpfile",
+            "name": "ihk_os_makedumpfile",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_perfctl",
+            "name": "ihk_os_perfctl",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_query_cpu",
+            "name": "ihk_os_query_cpu",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_query_free_mem",
+            "name": "ihk_os_query_free_mem",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_query_mem",
+            "name": "ihk_os_query_mem",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_query_total_mem",
+            "name": "ihk_os_query_total_mem",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_release_cpu",
+            "name": "ihk_os_release_cpu",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_release_mem",
+            "name": "ihk_os_release_mem",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_set_ikc_map",
+            "name": "ihk_os_set_ikc_map",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_set_ikc_map_str",
+            "name": "ihk_os_set_ikc_map_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_setperfevent",
+            "name": "ihk_os_setperfevent",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_shutdown",
+            "name": "ihk_os_shutdown",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_os_thaw",
+            "name": "ihk_os_thaw",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_query_cpu",
+            "name": "ihk_query_cpu",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_query_mem",
+            "name": "ihk_query_mem",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_release_cpu",
+            "name": "ihk_release_cpu",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_release_mem",
+            "name": "ihk_release_mem",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_reserve_cpu",
+            "name": "ihk_reserve_cpu",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_reserve_cpu_str",
+            "name": "ihk_reserve_cpu_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_reserve_mem",
+            "name": "ihk_reserve_mem",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_reserve_mem_conf",
+            "name": "ihk_reserve_mem_conf",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_reserve_mem_conf_str",
+            "name": "ihk_reserve_mem_conf_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_reserve_mem_str",
+            "name": "ihk_reserve_mem_str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihk_set_loglevel",
+            "name": "ihk_set_loglevel",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihklib_device_open",
+            "name": "ihklib_device_open",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihklib_os_open",
+            "name": "ihklib_os_open",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihklib_os_query_mem_sysfs",
+            "name": "ihklib_os_query_mem_sysfs",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ihklib_os_query_mem_type_str",
+            "name": "ihklib_os_query_mem_type_str",
+            "kind": "data"
+          },
+          {
+            "id": "LIBIHK:ikc_req2str",
+            "name": "ikc_req2str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ikc_str2count",
+            "name": "ikc_str2count",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:ikc_str2req",
+            "name": "ikc_str2req",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:loglevel",
+            "name": "loglevel",
+            "kind": "data"
+          },
+          {
+            "id": "LIBIHK:mem_req2str",
+            "name": "mem_req2str",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:mem_str2count",
+            "name": "mem_str2count",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:mem_str2req",
+            "name": "mem_str2req",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:namespace_files",
+            "name": "namespace_files",
+            "kind": "data"
+          },
+          {
+            "id": "LIBIHK:parse_env",
+            "name": "parse_env",
+            "kind": "function"
+          },
+          {
+            "id": "LIBIHK:reserve_mem_conf",
+            "name": "reserve_mem_conf",
+            "kind": "data"
+          }
+        ]
+      }
+    }
+  ]
+}
