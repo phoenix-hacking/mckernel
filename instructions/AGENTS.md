@@ -1,38 +1,28 @@
-# McKernel campaign entrypoint
+# McKernel development
 
-Read [CAMPAIGN.md](CAMPAIGN.md) as the sole active plan and handoff. Follow the
-latest user instructions over older campaign text. Functional McKernel OS/apps
-and Rust/allowed assembly only; **NO SECURITY TESTING**.
+Follow the user's current request. Establish the state of the project from the
+checked-out source, build definitions, interfaces and test implementations.
 
-Close the unchanged original M14/M15 checks as one continuous dependency chain.
-Feed qualified outputs into the next ready checks without manual restarts. Keep useful M14 and M15 work moving
-in parallel; M14 final acceptance precedes M15 final acceptance. Reuse passing
-builds, providers, tests and completed increments. A build or review is progress
-toward acceptance, not acceptance itself.
+The retained planning scope is [M14: compute-kernel Rust/assembly cutover](../milestones/M14.md)
+and [M15: custom host/runtime Rust/assembly cutover](../milestones/M15.md).
+Their requirement definitions remain authoritative; their current assessment is
+unassessed. Establish implementation and acceptance from the new analysis.
 
-The saved Root is the sole integrator and native executor. Use GPT-6.1 Sol/MAX
-for dispatch and explicit GPT-6.1 Sol/xhigh for new workers/reviewers. Reuse idle
-owners for concrete fixes and verification. Avoid repeated inventories, duplicate
-work and extra approval or review steps without a concrete need.
+## Starting an analysis
 
-Repair or park a stuck task and move its logical slot to other ready work. If
-nothing can proceed, checkpoint and stop dispatch instead of spinning blocked.
-Target 3–5 verified original-check closures per rolling 30 minutes; report actual
-closed IDs and the exact remaining count. Do not promise that rate or weaken a
-criterion to meet it.
-Closure cadence is advisory: a missed rate target or delayed progress registration
-must not pause useful engineering. Keep ready work moving without user babysitting.
+- Inspect which C, Rust and assembly implementations the build actually selects.
+- Derive findings from the current code and any checks performed for this task.
+- State the tested scope and distinguish source inspection, compilation, runtime
+  behavior and remaining unknowns.
+- Preserve functional behavior, ABI contracts, regression tests and other work
+  in progress. Make focused changes and validate the affected behavior.
 
-The dispatcher may adjust CPU, total RAM, concurrent jobs and container budgets
-using measured machine headroom. The next launch selects28GiB TOTAL shared RAM,
-including18GiB non-HOST reservations and10GiB HOST work, leaving about3GiB for
-the OS on this30.9GiB usable host. One aggregate budget includes all controllers,
-workers, containers and retained charges. Preserve machine reserves and actual
-native ownership; a changed limit is not an ownership release.
+No previous campaign, saved agent roster, completion count, artifact acceptance
+or resource budget is the starting point for new work. Do not restore old run
+instructions or results to establish the new baseline. The campaign launcher is
+unconfigured; this checkout does not authorize resuming an earlier run.
 
-Preserve the same saved Root, cumulative credit-run identity, finite ceiling,
-dirty edits and original evidence. Actual service/account limits, rejected-task
-exclusions, uncertain delivery and unresolved runtime custody stay factual; do
-not reset accounting, replay held/rejected work or infer cleanup from absence.
-Honor a later user stop. After both original milestone acceptances checkpoint
-and pause the larger goal. The user will manually start the prepared overnight run.
+Use [REPOSITORY-MAP.md](REPOSITORY-MAP.md) to locate the implementation and
+[RUST-STYLE.md](RUST-STYLE.md) for Rust conventions. Keep newly generated logs,
+transcripts and result captures outside the tracked source tree unless the user
+requests their publication. Report the results of the current task directly.

@@ -66,6 +66,9 @@ env:
 
 jobs:
   closure-offline:
+    # The saved offline-closure contracts and cross-run snapshot records were removed.
+    # Configure fresh closure inputs before enabling this job.
+    if: ${{ false }}
     name: Snapshot-backed closure and offline probes (credit forbidden)
     runs-on: ubuntu-24.04
     timeout-minutes: 300

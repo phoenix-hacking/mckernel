@@ -1,1 +1,0 @@
-/candidate/modules/mcctrl.o

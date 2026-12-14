@@ -18,6 +18,9 @@ env:
 
 jobs:
   tracker:
+    # This combined legacy job consumes removed closure and run-evidence records.
+    # Independent source/build workflows remain active; supply a fresh test selection before enabling.
+    if: ${{ false }}
     name: Recalculate evidence-weighted completion
     runs-on: ubuntu-24.04
     timeout-minutes: 10

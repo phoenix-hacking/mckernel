@@ -25,9 +25,16 @@ Documentation is available
 Development entry points
 ========================
 
-The current functional delivery plan is in
-`docs/verification/os-milestones-20260914/README.md <docs/verification/os-milestones-20260914/README.md>`__.
-See the `repository map <docs/development/REPOSITORY-MAP.md>`__ for source and
-workflow locations, and `Rust style <docs/development/RUST-STYLE.md>`__ for
-conventions and the explicit-file formatter check. Current working constraints
-remain in `AGENTS.md <AGENTS.md>`__.
+Start with the current source, build definitions and tests.
+`Agent instructions <AGENTS.md>`__ describe how to establish a fresh analysis
+baseline. The `repository map <docs/development/REPOSITORY-MAP.md>`__ identifies
+implementation and test locations, and `Rust style
+<docs/development/RUST-STYLE.md>`__ describes source and ABI conventions.
+
+The retained milestones are `M14: compute-kernel cutover <milestones/M14.md>`__
+and `M15: custom host/runtime cutover <milestones/M15.md>`__. Their requirements
+remain defined; their current assessment is unassessed.
+
+No previous campaign completion or saved-run status is assumed by this checkout.
+Newly generated logs and result captures belong outside the tracked source tree
+unless their publication is requested.

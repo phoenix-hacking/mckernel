@@ -2,9 +2,9 @@
 """Functional McKernel OS/apps and Rust/assembly migration only; no security testing.
 
 Source producer only. No subprocesses/compiler or workload authority.
-Preserve the frozen F06-on118 command/origin contract. A separately reviewed,
-pinned source binding may name a successor source; it grants no build or runtime
-authority. Both paths reject profile, source, body and descriptor drift.
+Preserve the exact F06 command/origin contract. A pinned source binding names
+the matching source; it grants no build or runtime authority. Both paths reject
+profile, source, body and descriptor drift.
 """
 import argparse
 import hashlib
@@ -12,8 +12,8 @@ import json
 from pathlib import Path
 import re
 
-PROFILE_SHA256 = "49dba5414cae3d4f7aff20d6d90c1554bc75630d461885bdda650f468ff003d1"
-SOURCE_BINDING_SHA256 = "a8ccd0c00cbb3760b190ba83882f0a37b55fe66471995949fea97783eae8f78f"
+PROFILE_SHA256 = "2adf4f5e0897a0a7b05ef04da4b8263776897f686366283055d8a7ff7b14b7d2"
+SOURCE_BINDING_SHA256 = "6cef8765685bffd9861af29992ffbbeb29ecaa94c451e3a475fdae83916f73d6"
 
 
 def _write_text_if_changed(path, content):

@@ -45,8 +45,28 @@ CPackConfig.cmake
 /build
 mckernel-*.tar.gz
 
-# Legacy campaign narratives: archived, never routine search context.
-/docs/verification/**/*.md
-/docs/verification/**/*.log
-/docs/verification/**/*.jsonl
+# Generated execution records stay local. Commit source, specifications and
+# deterministic test inputs; write fresh run output to an ignored directory.
+/docs/verification/
+/run-output/
+/reports/
+*.log
+*.log.*
+*.jsonl
+*.ndjson
+__pycache__/
+*.py[cod]
+*.swp
+*.swo
+*.swn
 /goal.txt
+/final-push.txt
+/full-port.txt
+/migration.txt
+/overview.txt
+/overview2.txt
+/plan.txt
+/rust-source-retirement.txt
+/mailbox.txt
+/mailbox-reply.txt
+/status.txt

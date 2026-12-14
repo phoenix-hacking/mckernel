@@ -1764,6 +1764,9 @@ jobs:
           compression-level: 0
 
   rk006-full-source-build-capture:
+    # The saved RK-006 capture contract was removed with previous-run records.
+    # Configure fresh capture inputs before enabling this job; the exact-build jobs remain active.
+    if: ${{ false }}
     name: Bind RK-006 full-source replay to the exact build (credit forbidden)
     needs: exact-build
     runs-on: ubuntu-24.04

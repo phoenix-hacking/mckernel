@@ -10,7 +10,7 @@ import sys
 import time
 
 from m14_m15_control import request_stop, status as control_status
-from m14_m15_progress import ENGINEERING_MARKDOWN, render_progress
+from m14_m15_progress import ENGINEERING_MARKDOWN, TRACKER, render_progress
 from os_goal_service import runtime_directory
 
 
@@ -130,6 +130,12 @@ def main(argv=None, *, repo=REPO):
         parser.error("interval must be between0.2 and60 seconds")
     if args.command == "agents" and not 1 <= args.lines <= 10000:
         parser.error("lines must be between1and10000")
+    configured = (Path(repo) / TRACKER).is_file()
+    if args.command != "stop" and not configured:
+        print("McKernel campaign is unconfigured: no acceptance ledger is present. "
+              "Start the new analysis from AGENTS.md and the current source; "
+              "the previous run will not be resumed.", file=sys.stderr)
+        return 2
     if args.command == "status":
         print(render_progress(repo, runtime_state=read_state(repo)), end="")
     elif args.command == "watch":
@@ -142,7 +148,8 @@ def main(argv=None, *, repo=REPO):
                    ("controller_dispatch_enabled", "stop_reason", "active_turns", "supervision_timer")}
         summary["stop_request_status"] = (result.get("stop_request") or {}).get("status")
         print(json.dumps(summary, indent=2))
-        print(render_progress(repo, runtime_state=read_state(repo)), end="")
+        if configured:
+            print(render_progress(repo, runtime_state=read_state(repo)), end="")
     else:
         print(json.dumps(start_existing(repo), indent=2), flush=True)
         if not args.no_watch:

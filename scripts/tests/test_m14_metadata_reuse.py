@@ -1,9 +1,9 @@
 """Check real F06 metadata reuse without compiling or admitting a kernel.
 
-The byte references come from the canonical 70c187c7 producer with its exact
-source/profile/binding. Temporary paths and receipt source/binding digests are
-normalized for comparison with that reference. Each normalized digest must first
-match its actual current input; all other bytes retain the frozen comparison.
+Expected digests specify the generated-byte contract. Temporary paths and
+receipt input digests are normalized for comparison with that contract. Each
+normalized digest must first match its actual current input; all other bytes
+retain the exact comparison.
 """
 
 import hashlib
@@ -26,6 +26,7 @@ ORIGIN = "/src/arch/x86_64/kernel/syscall.c"
 OLD_MTIME_NS = 1_600_000_000_123_456_789
 REFERENCE_SOURCE_SHA256 = "4f6ea41af837748aae2d9581c7c45963c5cd5367093c8aebb1e62b12f75994ca"
 REFERENCE_BINDING_SHA256 = "2f27bbfeed79d85867565118474bd83f7679b3cb294338009dddf6b884315471"
+REFERENCE_PROFILE_SHA256 = "49dba5414cae3d4f7aff20d6d90c1554bc75630d461885bdda650f468ff003d1"
 EXPECTED_DIGESTS = {
     "ORIGIN-BINDING.json": "6bc04ebf4dbab7de5e801cac044a46f68a3acdb58ee2d2f6e14de8008eafa5d2",
     "f06_clone_cpuid_metadata.rs": "71e4b0ab7f5ca612e4cd06bf2150e2e6b7b5e3e39717e466cfb626b1ce249a48",
@@ -72,8 +73,10 @@ class M14MetadataReuseTests(unittest.TestCase):
                 receipt = json.loads(data)
                 inputs = [("source_sha256", SOURCE, REFERENCE_SOURCE_SHA256)]
                 if path.name == "ORIGIN-BINDING.json":
-                    inputs.append(("source_binding_sha256", BINDING,
-                                   REFERENCE_BINDING_SHA256))
+                    inputs.extend([
+                        ("source_binding_sha256", BINDING, REFERENCE_BINDING_SHA256),
+                        ("profile_sha256", PROFILE, REFERENCE_PROFILE_SHA256),
+                    ])
                 for field, source, reference in inputs:
                     current = hashlib.sha256(source.read_bytes()).hexdigest()
                     self.assertEqual(receipt[field], current)

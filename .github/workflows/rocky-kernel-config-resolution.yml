@@ -43,6 +43,9 @@ env:
 
 jobs:
   config-resolution:
+    # The saved configuration-resolution evidence contract was removed.
+    # Configure fresh build inputs before enabling this job.
+    if: ${{ false }}
     name: Resolve exact config twice (credit forbidden)
     runs-on: ubuntu-24.04
     timeout-minutes: 120

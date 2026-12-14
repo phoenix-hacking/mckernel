@@ -17,6 +17,9 @@ env:
 
 jobs:
   capture:
+    # The saved repository-snapshot capture contract was removed.
+    # Configure fresh capture inputs before enabling this job.
+    if: ${{ false }}
     name: Signed metadata closure capture (credit forbidden)
     runs-on: ubuntu-24.04
     timeout-minutes: 180

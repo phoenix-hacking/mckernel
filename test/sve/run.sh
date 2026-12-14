@@ -88,7 +88,7 @@ do
 	# TEST040
 	${MCEXEC} ./sve_test 40 > /dev/null 2>&1
 	${SVEGDB} -x ./inf/TEST040.inf ./sve_test ./core > /dev/null 2>&1
-	diff ./exp/TEST040_vl${vl}.exp.log ./TEST040.log > /dev/null 2>&1
+	diff ./exp/TEST040_vl${vl}.exp.txt ./TEST040.log > /dev/null 2>&1
 	if [ $? == 0 ]; then
 		echo "TEST040: OK."
 		rm -f ./core
@@ -102,7 +102,7 @@ do
 
 	# TEST041
 	${MCEXEC} ${SVEGDB} -x ./inf/TEST041.inf ./sve_test > /dev/null 2>&1
-	diff ./exp/TEST041_vl${vl}.exp.log ./TEST041.log > /dev/null 2>&1
+	diff ./exp/TEST041_vl${vl}.exp.txt ./TEST041.log > /dev/null 2>&1
 	if [ $? == 0 ]; then
 		echo "TEST041: OK."
 	else

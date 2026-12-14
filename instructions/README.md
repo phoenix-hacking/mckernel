@@ -1,21 +1,16 @@
-# Current McKernel instructions
+# McKernel development instructions
 
-[CAMPAIGN.md](CAMPAIGN.md) is the sole active human-readable plan, status log and
-handoff. Read [AGENTS.md](AGENTS.md) for the current scope and working rules.
+Start with the user's current request and the current source tree.
 
 | File | Purpose |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Campaign entrypoint and working constraints. |
-| [CAMPAIGN.md](CAMPAIGN.md) | Current plan, status, blockers and next action. |
-| [M14-M15-CLOSURE-STRATEGY-20261113.md](M14-M15-CLOSURE-STRATEGY-20261113.md) | Dated closure strategy; current campaign decisions take precedence. |
-| [M14-M15-NATIVE-RECOVERY-20261112.md](M14-M15-NATIVE-RECOVERY-20261112.md) | Dated native recovery reference. |
-| [M14-STABLE-BASELINE.md](M14-STABLE-BASELINE.md) | Reusable baselines, incremental repair and recovery guidance. |
-| [MCKERNEL-MAILBOX.md](MCKERNEL-MAILBOX.md) | Phone TXT and existing comment mailbox interfaces. |
-| [REPOSITORY-MAP.md](REPOSITORY-MAP.md) | Source-tree map and development entrypoints. |
-| [RUST-STYLE.md](RUST-STYLE.md) | Rust implementation style. |
+| [AGENTS.md](AGENTS.md) | Working instructions for source analysis and development. |
+| [CAMPAIGN.md](CAMPAIGN.md) | Unconfigured starting point for the next analysis. |
+| [REPOSITORY-MAP.md](REPOSITORY-MAP.md) | Source, build and test locations. |
+| [RUST-STYLE.md](RUST-STYLE.md) | Rust style and ABI guidance. |
+| [M14](../milestones/M14.md) | Compute-kernel Rust/assembly requirements. |
+| [M15](../milestones/M15.md) | Custom host modules and delivered-runtime Rust/assembly requirements. |
 
-The root `AGENTS.md` and `CAMPAIGN.md` paths and the former `docs/development/`
-paths are relative compatibility symlinks to these bodies. Original contracts,
-specifications and historical verification evidence keep their existing paths.
-[MOVE-MANIFEST.json](MOVE-MANIFEST.json) records source hashes, current-worktree
-provenance and the relative Markdown links changed by this move.
+The root `AGENTS.md` and `CAMPAIGN.md` paths and the map/style paths under
+`docs/development/` are compatibility symlinks to these files. Generated run
+history is not an input to the next analysis.
