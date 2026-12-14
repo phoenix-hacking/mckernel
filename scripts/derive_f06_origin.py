@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 
 PROFILE_SHA256 = "49dba5414cae3d4f7aff20d6d90c1554bc75630d461885bdda650f468ff003d1"
-SOURCE_BINDING_SHA256 = "2f27bbfeed79d85867565118474bd83f7679b3cb294338009dddf6b884315471"
+SOURCE_BINDING_SHA256 = "a8ccd0c00cbb3760b190ba83882f0a37b55fe66471995949fea97783eae8f78f"
 
 
 def _write_text_if_changed(path, content):

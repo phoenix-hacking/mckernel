@@ -3486,7 +3486,9 @@ unsafe fn trim_shebang_line(mut shebang: *mut u8) -> *mut u8 {
     }
 
     let mut len = unsafe { cstr_len(shebang as *const u8) };
-    if len > 0 {
+    // getline also succeeds at EOF without a newline. Preserve the final path
+    // or argument byte in that case; only discard an actual line terminator.
+    if len > 0 && unsafe { *shebang.add(len - 1) } == b'\n' {
         len -= 1;
         unsafe {
             *shebang.add(len) = 0;

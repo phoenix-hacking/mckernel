@@ -1367,9 +1367,12 @@ int load_elf_desc(char *filename, struct program_load_desc **desc_p,
 
 		fclose(fp);
 
-		/* Delete new line character and any trailing/leading spaces */
-		shebang_len = strlen(shebang) - 1;
-		shebang[shebang_len] = '\0';
+		/* getline may end at EOF without a newline. */
+		shebang_len = strlen(shebang);
+		if (shebang_len > 0 && shebang[shebang_len - 1] == '\n') {
+			shebang[--shebang_len] = '\0';
+		}
+		/* Delete any trailing/leading spaces. */
 		while (shebang_len > 0 &&
 				strpbrk(shebang + shebang_len - 1, " \t")) {
 			shebang_len--;

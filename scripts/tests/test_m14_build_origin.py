@@ -72,9 +72,21 @@ class M14BuildOriginTests(unittest.TestCase):
                              list(receipt["origin_utf8"].encode("ascii") + b"\0"))
             self.assertEqual(receipt["new_C_runtime_objects"], 0)
             self.assertIsNone(receipt["compiled_Rust_metadata_qualification"])
+            self.assertIsNone(receipt["runtime_authority"])
             metadata = (output / "f06_clone_cpuid_metadata.rs").read_text()
             for slot in receipt["clone_cpuid_debug_slots"]:
                 self.assertIn(f"= {slot['line_flags']};", metadata)
+            signal_receipt = json.loads((output / "f06_signal_metadata.json").read_text())
+            self.assertEqual(signal_receipt["scope"],
+                             "SOURCE_METADATA_ONLY_NO_RUNTIME_AUTHORITY")
+            self.assertEqual(signal_receipt["source_sha256"], receipt["source_sha256"])
+            self.assertEqual(signal_receipt["origin"], receipt["origin_utf8"])
+            signal_metadata = (output / "f06_signal_metadata.rs").read_text()
+            self.assertIn(f'b"{receipt["origin_utf8"]}\\0"', signal_metadata)
+            self.assertEqual(len(signal_receipt["sites"]), 20)
+            for name, line in signal_receipt["sites"].items():
+                kind = "u32" if name.endswith("FLAGS") else "i32"
+                self.assertIn(f"const {name}: {kind} = {line};", signal_metadata)
 
     def test_current_source_without_binding_still_rejects(self):
         with tempfile.TemporaryDirectory(prefix="m14-build-origin-unbound-") as temporary:

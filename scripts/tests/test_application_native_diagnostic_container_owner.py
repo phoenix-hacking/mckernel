@@ -39,7 +39,8 @@ def image():
 
 
 def container(obj):
-    mounts = [(owner.REPO, True), (owner.SCRATCH, True), (str(obj.parent), False)]
+    mounts = [(owner.REPO, True), (owner.SCRATCH, True),
+              (owner.STAGE_SOURCE_ROOT, True), (str(obj.parent), False)]
     config = {"Hostname": CID[:12], "Domainname": "", "User": "1000:1000", "Image": owner.IMAGE,
               "WorkingDir": str(obj.parent), "Entrypoint": ["/usr/bin/python3"],
               "Cmd": ["-B", owner.SELF, "--inside", "--owner-sha256", obj.owner_sha,
@@ -219,6 +220,8 @@ class OwnerTests(unittest.TestCase):
         self.assertIn("--inside", create)
         self.assertIn("--network=none", create)
         self.assertIn("--cpuset-cpus=2-5", create)
+        self.assertIn("type=bind,src=" + owner.STAGE_SOURCE_ROOT + ",dst=" +
+                      owner.STAGE_SOURCE_ROOT + ",readonly", create)
         self.assertEqual([argv[3] for argv, _ in self.fake.calls if argv[3] in ("stop", "kill", "rm")], ["stop", "kill", "rm"])
         for name in ("inner-result.json", "capture-bindings.json", "state.json", "result.json", "serial.log"):
             self.assertTrue((self.obj.evidence / name).is_file(), name)
@@ -744,6 +747,10 @@ class OwnerTests(unittest.TestCase):
             ("mount source", lambda r: r["Mounts"][0].update(Source="/")),
             ("mount readonly", lambda r: r["Mounts"][1].update(RW=True)),
             ("requested mount", lambda r: r["HostConfig"]["Mounts"][0].update(ReadOnly=False)),
+            ("missing requested stage source", lambda r: r["HostConfig"]["Mounts"].pop(2)),
+            ("missing actual stage source", lambda r: r["Mounts"].pop(2)),
+            ("writable requested stage source", lambda r: r["HostConfig"]["Mounts"][2].update(ReadOnly=False)),
+            ("writable actual stage source", lambda r: r["Mounts"][2].update(RW=True)),
             ("memory", lambda r: r["HostConfig"].update(Memory=1)),
             ("cpu", lambda r: r["HostConfig"].update(CpusetCpus="0-7")),
             ("pids", lambda r: r["HostConfig"].update(PidsLimit=513)),

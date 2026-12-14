@@ -3150,6 +3150,10 @@ pub unsafe extern "C" fn mcinspect_main_body_result(
                 fputs(line.as_ptr(), stderr);
             }
         }
+        unsafe {
+            close_fn(mcfd);
+            mcfd = -1;
+        }
         return 1;
     }
 
@@ -3162,23 +3166,37 @@ pub unsafe extern "C" fn mcinspect_main_body_result(
                 fputs(line.as_ptr(), stderr);
             }
         }
+        unsafe {
+            close_fn(dwarffd);
+            close_fn(mcfd);
+            mcfd = -1;
+        }
         return 1;
     }
 
+    let mut status = 0;
     unsafe {
         init_globals_fn(dbg);
-        if ps != 0 {
-            mcps_fn(dbg);
+        if ps != 0 && mcps_fn(dbg) != 0 {
+            status = 1;
         }
-        if vtop != 0 {
-            mcvtop_fn(dbg, pid, vtop_addr);
+        if vtop != 0 && mcvtop_fn(dbg, pid, vtop_addr) != 0 {
+            status = 1;
         }
-        dwarf_finish_fn(dbg, &mut error);
-        close_fn(dwarffd);
-        close_fn(mcfd);
+        // Both requested commands run; any command or cleanup error fails the invocation.
+        if dwarf_finish_fn(dbg, &mut error) != 0 {
+            status = 1;
+        }
+        if close_fn(dwarffd) != 0 {
+            status = 1;
+        }
+        if close_fn(mcfd) != 0 {
+            status = 1;
+        }
+        mcfd = -1;
     }
 
-    0
+    status
 }
 
 #[no_mangle]
